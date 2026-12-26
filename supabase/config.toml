@@ -1,0 +1,18 @@
+# Supabase Edge Function gateway settings. These endpoints implement their own controls.
+[functions.jasco-create-transfer]
+verify_jwt = false
+
+[functions.jasco-check-transfer]
+verify_jwt = false
+
+[functions.jasco-retry-transfer]
+verify_jwt = false
+
+[functions.jasco-paystack-webhook]
+verify_jwt = false
+
+[functions.jasco-verify-receipt]
+verify_jwt = false
+
+[functions.jasco-chat]
+verify_jwt = false
