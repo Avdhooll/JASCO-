@@ -1,5 +1,5 @@
 export const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
-const secretKeysRaw = Deno.env.get("SUPABASE_SECRET_KEYS") || "";
+const secretKeysRaw = Deno.env.get("JASCO_SUPABASE_SECRET_KEYS") || "";
 let modernServiceKey = "";
 try { modernServiceKey = JSON.parse(secretKeysRaw)?.default || ""; } catch { /* legacy runtime below */ }
 const legacyServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
