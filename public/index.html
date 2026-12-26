@@ -1126,8 +1126,8 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
   const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { toast('This device storage is full. Remove older chat uploads and try again.'); return false; } };
   const BACKEND_CONFIG = window.JASCO_BACKEND_CONFIG || {};
-  const BACKEND_URL = String(BACKEND_CONFIG.supabaseUrl || '').replace(/\/+$/, '');
-  const BACKEND_ANON_KEY = String(BACKEND_CONFIG.supabaseAnonKey || '');
+  const BACKEND_URL = String(BACKEND_CONFIG.supabaseUrl || 'https://cuqledfqgiauvuycpdrd.supabase.co/rest/v1/').replace(/\/+$/, '');
+  const BACKEND_ANON_KEY = String(BACKEND_CONFIG.supabaseAnonKey || 'sb_publishable_W84j9zCUa8L3UuI4nljkyA_sS6YUrBt');
   const BACKEND_ENABLED = /^https:\/\//i.test(BACKEND_URL) && !!BACKEND_ANON_KEY;
   let backendSession = load('jasco.backend.session', null);
 
