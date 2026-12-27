@@ -1,632 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JASCO Administration</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
- --bg:#f4f6fb;--white:#fff;--ink:#18243a;--muted:#77839a;
- --blue:#2858d8;--nav:#111c33;--line:#e8ecf3;
- --green:#15966b;--red:#dc4657;--orange:#e99b35;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
- font-family:Arial,Helvetica,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-button:disabled{opacity:.5;cursor:not-allowed}
-#loginScreen{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card{background:white;width:100%;max-width:390px;padding:30px;
- border-radius:20px;box-shadow:0 15px 50px #17254b12}
-.brand{font-weight:900;font-size:27px;letter-spacing:2px;color:var(--blue)}
-.login-card h2{margin:20px 0 5px}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-.field{width:100%;padding:12px;border:1px solid var(--line);
- border-radius:9px;margin:7px 0 13px;background:white;outline:none}
-.field:focus{border-color:var(--blue)}
-.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:700}
-.primary{background:var(--blue);color:white}
-.secondary{background:#edf1ff;color:var(--blue)}
-.danger{background:#fff0f1;color:var(--red)}
-.success{background:#e9f8f1;color:var(--green)}
-.login-card .primary{width:100%;padding:13px}
-.error{color:var(--red);font-size:13px;margin-top:10px}
-#adminApp{display:none;min-height:100vh}
-.sidebar{position:fixed;z-index:10;top:0;bottom:0;left:0;width:245px;
- background:var(--nav);color:white;padding:20px 13px;overflow:auto}
-.sidebar .brand{color:white;padding:4px 12px 22px}
-.nav-label{font-size:10px;letter-spacing:1.5px;color:#8492ad;
- padding:17px 12px 7px;font-weight:bold}
-.nav-btn{width:100%;border:0;background:transparent;color:#c5cee0;
- text-align:left;padding:12px;border-radius:9px;margin:2px 0;font-size:13px}
-.nav-btn:hover,.nav-btn.active{background:#293957;color:white}
-.nav-btn span{display:inline-block;width:26px;font-size:16px}
-.main{margin-left:245px;min-height:100vh}
-.topbar{height:66px;background:white;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;
- padding:0 24px;position:sticky;top:0;z-index:5}
-.topbar strong{font-size:14px}
-.admin-email{font-size:12px;color:var(--muted)}
-.content{max-width:1500px;margin:auto;padding:24px}
-.page{display:none}
-.page.active{display:block}
-.heading{display:flex;align-items:center;justify-content:space-between;
- flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.heading h1{font-size:23px;margin:0 0 5px}
-.heading p{font-size:13px;color:var(--muted);margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.card,.panel{background:white;border:1px solid var(--line);
- border-radius:13px;padding:18px;margin-bottom:17px}
-.card span{font-size:12px;color:var(--muted)}
-.card h2{font-size:25px;margin:12px 0 3px}
-.card small{font-size:11px;color:var(--muted)}
-.panel h3{font-size:15px;margin:0 0 14px}
-.panel p{font-size:13px;color:var(--muted);line-height:1.6}
-.notice{padding:13px;border-radius:9px;background:#fff7e8;
- color:#805b16;font-size:12px;line-height:1.6;margin-bottom:15px}
-.good-notice{background:#eaf8f1;color:#14754f}
-.table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:600px}
-th,td{padding:12px 9px;text-align:left;border-bottom:1px solid var(--line);
- font-size:12px}
-th{color:var(--muted)}
-td img{width:42px;height:42px;object-fit:cover;border-radius:8px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-group label{display:block;font-size:12px;font-weight:bold}
-textarea.field{min-height:85px;resize:vertical}
-.badge{display:inline-block;padding:5px 9px;border-radius:20px;
- background:#eaf8f1;color:var(--green);font-size:11px}
-.empty{text-align:center;color:var(--muted);padding:30px;font-size:13px}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
-.search{max-width:300px}
-.menu-toggle{display:none}
-@media(max-width:900px){
- .sidebar{width:215px}.main{margin-left:215px}
- .stats{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:650px){
- .sidebar{width:260px;transform:translateX(-100%);transition:.2s}
- .sidebar.open{transform:translateX(0)}
- .main{margin-left:0}.menu-toggle{display:inline-block}
- .content{padding:16px 12px}.topbar{padding:0 12px}
- .stats{gap:9px}.card{padding:12px}.card h2{font-size:21px}
- .form-grid{grid-template-columns:1fr}
-}
+:root{--ink:#17212b;--muted:#718096;--line:#e8edf2;--bg:#f5f7fa;--blue:#2457d6;--blue2:#edf3ff;--green:#13845b;--red:#c43d4b;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+.shell{max-width:1200px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:14px;background:#17212b;color:white;display:grid;place-items:center;font-weight:900;font-size:22px}.brand strong{display:block;font-size:17px}.brand small,.muted{color:var(--muted)}.btn{background:var(--blue);color:#fff;padding:11px 16px;border-radius:11px;font-weight:700}.btn.secondary{background:var(--blue2);color:var(--blue)}.btn.ghost{background:#f0f3f7;color:#344054}.btn.danger{background:#fff0f1;color:var(--red)}.btn:disabled{opacity:.55;cursor:wait}
+.login{max-width:420px;margin:9vh auto;background:white;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 15px 45px #15223812}.login h1{margin:15px 0 5px}.field{display:grid;gap:6px;margin:14px 0;font-weight:650}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #d9e1ea;border-radius:10px;background:#fff;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2457d61a}
+.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px}.side,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px}.side{padding:12px;height:max-content;position:sticky;top:16px}.nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;padding:12px;border-radius:10px;color:#475467;font-weight:650;margin:2px 0}.nav.active,.nav:hover{background:var(--blue2);color:var(--blue)}.nav span{width:22px;text-align:center}.content{min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 17px}.heading h1{font-size:25px;margin:0}.heading p{margin:4px 0 0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}.stat{padding:17px}.stat small{display:block;color:var(--muted)}.stat b{font-size:23px;display:block;margin-top:7px}.panel{padding:18px;margin-bottom:16px}.panel h2{font-size:17px;margin:0 0 14px}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:600px}.table th,.table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.item{display:flex;align-items:center;gap:10px;min-width:190px}.thumb{width:48px;height:48px;object-fit:cover;border-radius:10px;background:#f0f3f7}.badge{display:inline-block;padding:4px 9px;border-radius:30px;background:#eaf8f1;color:var(--green);font-size:12px;font-weight:700}.badge.off{background:#fff0f1;color:var(--red)}.actions{display:flex;gap:7px;flex-wrap:wrap}.smallbtn{padding:7px 10px;border-radius:8px;background:#eff3f8;color:#344054;font-size:13px;font-weight:700}.smallbtn.red{background:#fff0f1;color:var(--red)}.empty{padding:35px 12px;text-align:center;color:var(--muted)}.notice{padding:13px 15px;background:#fff8e8;border:1px solid #f5e4b7;color:#765716;border-radius:12px;margin-bottom:15px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.span2{grid-column:1/-1}.modalback{position:fixed;inset:0;background:#10182888;display:grid;place-items:center;padding:16px;z-index:5}.modal{background:white;border-radius:18px;padding:22px;width:min(560px,100%);max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.close{background:#f1f3f6;border-radius:9px;padding:7px 11px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17212b;color:white;padding:12px 17px;border-radius:12px;z-index:10;box-shadow:0 8px 25px #0002;max-width:90%;text-align:center}.profile{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+ .banner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.banner-card{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}.banner-card img{width:100%;height:135px;object-fit:cover;border-radius:9px;display:block;background:#f0f3f7}.banner-card .actions{margin-top:10px}
+@media(max-width:760px){.shell{padding:14px}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.nav{white-space:nowrap;width:auto;padding:10px}.nav span{display:none}.stats{grid-template-columns:repeat(2,1fr)}.heading{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.span2{grid-column:auto}}
 </style>
 </head>
 <body>
-
-<section id="loginScreen">
- <div class="login-card">
-  <div class="brand">JASCO</div>
-  <h2>Administrator Login</h2>
-  <p class="muted">Private marketplace administration.</p>
-  <form id="loginForm">
-   <input class="field" id="email" type="email" placeholder="Administrator email" required>
-   <input class="field" id="password" type="password" placeholder="Password" required>
-   <button class="btn primary" type="submit">Sign in</button>
-  </form>
-  <div id="loginError" class="error"></div>
- </div>
-</section>
-
-<div id="adminApp">
-<aside class="sidebar" id="sidebar">
- <div class="brand">JASCO</div>
- <div class="nav-label">MAIN</div>
- <button class="nav-btn active" data-page="dashboard"><span>▦</span>Dashboard</button>
- <div class="nav-label">MARKETPLACE</div>
- <button class="nav-btn" data-page="products"><span>▣</span>Products</button>
- <button class="nav-btn" data-page="banners"><span>▧</span>Banner Advertisements</button>
- <button class="nav-btn" data-page="rankings"><span>★</span>Top Rankings</button>
- <button class="nav-btn" data-page="promotions"><span>％</span>Promotions</button>
- <button class="nav-btn" data-page="partners"><span>♙</span>Supply Partners</button>
- <div class="nav-label">OPERATIONS</div>
- <button class="nav-btn" data-page="orders"><span>▤</span>Orders</button>
- <button class="nav-btn" data-page="payments"><span>₦</span>Payments</button>
- <button class="nav-btn" data-page="delivery"><span>➜</span>Delivery Management</button>
- <div class="nav-label">CUSTOMERS</div>
- <button class="nav-btn" data-page="customers"><span>♧</span>Customers</button>
- <button class="nav-btn" data-page="chats"><span>☏</span>Customer Connect</button>
- <div class="nav-label">BUSINESS</div>
- <button class="nav-btn" data-page="finance"><span>◈</span>Finance</button>
- <button class="nav-btn" data-page="reports"><span>▥</span>Reports</button>
- <button class="nav-btn" data-page="settings"><span>⚙</span>Settings</button>
-</aside>
-
-<main class="main">
-<header class="topbar">
- <div>
-  <button class="btn secondary menu-toggle" id="menuToggle">☰</button>
-  <strong id="pageTitle">Dashboard</strong>
- </div>
- <div class="admin-email">
-  <span id="adminEmail"></span>
-  <button class="btn secondary" id="logout">Logout</button>
- </div>
-</header>
-
-<div class="content">
-
-<section class="page active" id="page-dashboard">
- <div class="heading"><div><h1>Dashboard</h1>
- <p>Welcome to your JASCO marketplace control centre.</p></div>
- <button class="btn secondary" onclick="loadData()">↻ Refresh</button></div>
- <div class="stats">
-  <div class="card"><span>Total Products</span><h2 id="statProducts">—</h2><small>Marketplace catalogue</small></div>
-  <div class="card"><span>Supply Partners</span><h2 id="statPartners">—</h2><small>Partner businesses</small></div>
-  <div class="card"><span>Total Orders</span><h2>—</h2><small>Backend connection required</small></div>
-  <div class="card"><span>Customers</span><h2>—</h2><small>Backend connection required</small></div>
- </div>
- <div class="panel"><h3>Marketplace Overview</h3>
-  <p>Manage the products and supply partners that appear in the JASCO marketplace.</p>
-  <div class="notice">Orders, payment verification, customers, chats, finance and delivery require secure backend connections before live management is enabled.</div>
- </div>
- <div class="panel"><h3>Quick actions</h3>
-  <div class="actions">
-   <button class="btn primary" onclick="showPage('products')">Add Product</button>
-   <button class="btn secondary" onclick="showPage('partners')">Add Partner</button>
-   <button class="btn secondary" onclick="showPage('banners')">Manage Banners</button>
-  </div>
- </div>
-</section>
-
-<section class="page" id="page-products">
- <div class="heading"><div><h1>Product Management</h1><p>Add, edit and manage marketplace products.</p></div></div>
- <div class="panel">
-  <h3 id="productFormTitle">Add New Product</h3>
-  <form id="productForm">
-   <input type="hidden" id="productId">
-   <div class="form-grid">
-    <div class="form-group"><label>Product name</label><input class="field" id="productName" required></div>
-    <div class="form-group"><label>Selling price (₦)</label><input class="field" id="productPrice" type="number" min="1" required></div>
-    <div class="form-group"><label>Category</label><input class="field" id="productCategory" placeholder="e.g. Electronics" required></div>
-    <div class="form-group"><label>Subcategory</label><input class="field" id="productSubcategory"></div>
-    <div class="form-group"><label>Supply partner</label><select class="field" id="productPartner" required></select></div>
-    <div class="form-group"><label>Product image (JPG)</label><input class="field" id="productImage" type="file" accept="image/jpeg"></div>
-   </div>
-   <div class="form-group"><label>Description</label><textarea class="field" id="productDescription"></textarea></div>
-   <div class="actions"><button class="btn primary" type="submit">Save Product</button>
-    <button class="btn secondary" type="button" onclick="resetProductForm()">Clear</button></div>
-   <p id="productMessage" class="muted"></p>
-  </form>
- </div>
- <div class="panel"><h3>Product Catalogue</h3>
-  <input class="field search" id="productSearch" placeholder="Search products...">
-  <div class="table-wrap"><table><thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Partner</th><th>Status</th><th>Actions</th></tr></thead><tbody id="productsTable"></tbody></table></div>
- </div>
-</section>
-
-<section class="page" id="page-banners">
- <div class="heading"><div><h1>Banner Advertisements</h1><p>Manage promotional banners displayed on the marketplace.</p></div></div>
- <div class="notice">Backend setup required. Banner records and image storage are not yet connected to a dedicated database table.</div>
- <div class="panel"><h3>Create Banner</h3>
-  <form id="bannerForm">
-   <div class="form-grid">
-    <div class="form-group"><label>Banner title</label><input class="field" id="bannerTitle" required></div>
-    <div class="form-group"><label>Button text</label><input class="field" id="bannerButton" placeholder="Shop now"></div>
-    <div class="form-group"><label>Destination link</label><input class="field" id="bannerLink" placeholder="Marketplace page"></div>
-    <div class="form-group"><label>Banner image</label><input class="field" id="bannerImage" type="file" accept="image/*"></div>
-   </div>
-   <button class="btn primary" type="submit">Prepare Banner</button>
-   <p class="muted" id="bannerMessage">This form is a preview until banner storage and database support are added.</p>
-  </form>
- </div>
- <div class="panel"><h3>Banner Management</h3><div class="empty">No live banner records connected yet.</div></div>
-</section>
-
-<section class="page" id="page-rankings">
- <div class="heading"><div><h1>Top Rankings</h1><p>Control featured products and supply partner rankings.</p></div></div>
- <div class="notice">Ranking management requires a secure ranking table and storefront integration. Existing product popularity and recommendations should not be overwritten by unverified manual rankings.</div>
- <div class="panel"><h3>Featured Product Ranking</h3>
-  <div class="form-grid">
-   <div class="form-group"><label>Select product</label><select class="field" id="rankingProduct"></select></div>
-   <div class="form-group"><label>Ranking position</label><input class="field" type="number" min="1" id="rankingPosition" placeholder="1"></div>
-  </div>
-  <button class="btn primary" id="rankingAdd">Prepare Ranking</button>
-  <div class="empty">Live ranking controls awaiting backend connection.</div>
- </div>
- <div class="panel"><h3>Top Supply Partners</h3><p>Partner ranking should reflect real customer purchases, fulfilment performance and availability.</p></div>
-</section>
-
-<section class="page" id="page-promotions">
- <div class="heading"><div><h1>Promotions</h1><p>Plan discounts and special marketplace campaigns.</p></div></div>
- <div class="notice">Promotion records and discount calculation are not yet connected. Do not advertise a discount until its backend rules are implemented.</div>
- <div class="panel"><h3>Create Promotion</h3>
-  <form id="promotionForm">
-   <div class="form-grid">
-    <div class="form-group"><label>Promotion name</label><input class="field" id="promotionName" required></div>
-    <div class="form-group"><label>Discount percentage</label><input class="field" id="promotionDiscount" type="number" min="1" max="99"></div>
-    <div class="form-group"><label>Start date</label><input class="field" id="promotionStart" type="date"></div>
-    <div class="form-group"><label>End date</label><input class="field" id="promotionEnd" type="date"></div>
-   </div>
-   <button class="btn primary" type="submit">Prepare Promotion</button>
-  </form>
-  <p class="muted">Promotion saving and automatic checkout discounts await backend setup.</p>
- </div>
-</section>
-
-<section class="page" id="page-partners">
- <div class="heading"><div><h1>Supply Partners</h1><p>Manage the physical shops partnering with JASCO.</p></div></div>
- <div class="panel"><h3 id="partnerFormTitle">Add Supply Partner</h3>
-  <form id="partnerForm">
-   <input type="hidden" id="partnerId">
-   <div class="form-grid">
-    <div class="form-group"><label>Business name</label><input class="field" id="partnerName" required></div>
-    <div class="form-group"><label>Business image URL</label><input class="field" id="partnerImage"></div>
-   </div>
-   <div class="form-group"><label>About the business</label><textarea class="field" id="partnerAbout"></textarea></div>
-   <div class="actions"><button class="btn primary" type="submit">Save Partner</button><button class="btn secondary" type="button" onclick="resetPartnerForm()">Clear</button></div>
-   <p id="partnerMessage" class="muted"></p>
-  </form>
- </div>
- <div class="panel"><h3>Partner Directory</h3>
-  <div class="table-wrap"><table><thead><tr><th>Business</th><th>About</th><th>Status</th><th>Actions</th></tr></thead><tbody id="partnersTable"></tbody></table></div>
- </div>
-</section>
-
-<section class="page" id="page-orders">
- <div class="heading"><div><h1>Orders</h1><p>Monitor customer orders and fulfilment.</p></div></div>
- <div class="notice">Orders are private and must be accessed through authorized Edge Functions. This dashboard does not directly read or modify the private orders table.</div>
- <div class="panel"><h3>Order Management</h3><div class="empty">Secure orders API connection required.</div></div>
-</section>
-
-<section class="page" id="page-payments">
- <div class="heading"><div><h1>Payments</h1><p>Monitor Paystack transfer verification.</p></div></div>
- <div class="notice">Payment verification must come from the Paystack webhook and secure server-side verification. Never mark a payment as paid based only on a customer message or browser action.</div>
- <div class="panel"><h3>Payment Records</h3><div class="empty">Secure payment API connection required.</div></div>
-</section>
-
-<section class="page" id="page-delivery">
- <div class="heading"><div><h1>Delivery Management</h1><p>Manage delivery and order fulfilment operations.</p></div></div>
- <div class="notice">Delivery updates must be authorized by the backend and recorded against the correct order.</div>
- <div class="panel"><h3>Delivery Operations</h3><div class="empty">Delivery management API connection required.</div></div>
-</section>
-
-<section class="page" id="page-customers">
- <div class="heading"><div><h1>Customers</h1><p>Customer records and account support.</p></div></div>
- <div class="notice">Customer information is private. A secure admin-only customer endpoint is required before records can be displayed here.</div>
- <div class="panel"><h3>Customer Directory</h3><div class="empty">Customer API connection required.</div></div>
-</section>
-
-<section class="page" id="page-chats">
- <div class="heading"><div><h1>Customer Connect</h1><p>Customer support and conversations.</p></div></div>
- <div class="notice">Customer conversations and attachments must be retrieved through an authenticated, permission-checked backend endpoint.</div>
- <div class="panel"><h3>Support Inbox</h3><div class="empty">Chat API connection required.</div></div>
-</section>
-
-<section class="page" id="page-finance">
- <div class="heading"><div><h1>Finance</h1><p>Marketplace revenue, costs and profitability.</p></div></div>
- <div class="notice">JASCO profit is based on the selling price minus the negotiated partner purchase cost and other applicable expenses. Partner costs must remain private to administrators.</div>
- <div class="panel"><h3>Financial Overview</h3>
-  <div class="stats">
-   <div class="card"><span>Sales</span><h2>—</h2></div>
-   <div class="card"><span>Partner Costs</span><h2>—</h2></div>
-   <div class="card"><span>Gross Profit</span><h2>—</h2></div>
-   <div class="card"><span>Expenses</span><h2>—</h2></div>
-  </div>
-  <div class="empty">Finance reporting API connection required.</div>
- </div>
-</section>
-
-<section class="page" id="page-reports">
- <div class="heading"><div><h1>Reports</h1><p>Marketplace performance and business analytics.</p></div></div>
- <div class="panel"><h3>Reports Centre</h3>
-  <p>Future reports will include product performance, most-bought products, customer activity, partner performance, sales, delivery performance and profit.</p>
-  <div class="empty">Reporting data connection required.</div>
- </div>
-</section>
-
-<section class="page" id="page-settings">
- <div class="heading"><div><h1>Settings</h1><p>Administration and marketplace configuration.</p></div></div>
- <div class="panel"><h3>Account</h3>
-  <p>Signed in as <strong id="settingsEmail"></strong></p>
-  <button class="btn danger" onclick="logout()">Sign out</button>
- </div>
- <div class="panel"><h3>Platform Configuration</h3>
-  <p>Marketplace branding, banner display, delivery configuration, promotion rules, notifications and administrator permissions will be connected through secure settings endpoints.</p>
- </div>
-</section>
-
+<div id="loginView" class="login">
+ <div class="brand"><div class="mark">J</div><div><strong>JASCO Administration</strong><small>Private control centre</small></div></div>
+ <h1>Welcome back</h1><p class="muted">Sign in with your authorised JASCO administrator account.</p>
+ <form id="loginForm">
+  <label class="field">Email<input name="email" type="email" autocomplete="username" required></label>
+  <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn" style="width:100%;margin-top:8px">Sign in securely</button>
+ </form><p id="loginError" class="muted" role="alert"></p>
 </div>
-</main>
+<div id="app" class="shell hidden">
+ <header class="top"><div class="brand"><div class="mark">J</div><div><strong>JASCO Control Centre</strong><small>Marketplace administration</small></div></div><div><span id="adminEmail" class="profile"></span> <button class="btn ghost" id="logoutBtn">Lock</button></div></header>
+ <div class="layout">
+  <aside class="side">
+   <button class="nav active" data-page="overview"><span>▦</span>Overview</button>
+   <button class="nav" data-page="products"><span>▣</span>Product catalogue</button>
+   <button class="nav" data-page="banners"><span>▧</span>Banner Ads</button>
+   <button class="nav" data-page="partners"><span>⌂</span>Supply partners</button>
+   <button class="nav" data-page="orders"><span>▤</span>Orders & payments</button>
+   <button class="nav" data-page="customers"><span>♙</span>Customers</button>
+   <button class="nav" data-page="chats"><span>▱</span>Customer conversations</button>
+   <button class="nav" data-page="finance"><span>◷</span>Finance overview</button>
+  </aside>
+  <main class="content">
+   <section id="overviewPage">
+    <div class="heading"><div><h1>Admin dashboard</h1><p>Your JASCO marketplace at a glance.</p></div><button class="btn secondary" id="refreshBtn">↻ Refresh data</button></div>
+    <div class="stats"><div class="stat"><small>Active products</small><b id="statProducts">—</b></div><div class="stat"><small>Supply partners</small><b id="statPartners">—</b></div><div class="stat"><small>Orders</small><b>—</b></div><div class="stat"><small>Customers</small><b>—</b></div></div>
+    <div class="notice">Product and supply-partner management are connected to your Supabase database. Orders, payment verification, customer records, conversations and finance reporting require their secure backend endpoints before live controls can be enabled here.</div>
+    <div class="panel"><h2>Quick actions</h2><div class="actions"><button class="btn" data-goto="products">＋ Add a product</button><button class="btn secondary" data-goto="partners">＋ Add supply partner</button></div></div>
+    <div class="panel"><h2>Recent catalogue items</h2><div id="recentProducts" class="empty">Loading catalogue…</div></div>
+   </section>
+   <section id="productsPage" class="hidden">
+    <div class="heading"><div><h1>Product catalogue</h1><p>Add, edit, activate or remove products listed by JASCO.</p></div><button class="btn" id="addProductBtn">＋ Add product</button></div>
+    <div class="panel"><div class="tablewrap"><table class="table"><thead><tr><th>Product</th><th>Price</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody id="productsBody"></tbody></table></div><div id="productsEmpty" class="empty hidden">No products found. Add your first product.</div></div>
+   </section>
+   <section id="bannersPage" class="hidden">
+    <div class="heading"><div><h1>Banner Ads</h1><p>Upload and manage the images shown in the JASCO homepage slideshow.</p></div></div>
+    <div class="panel">
+     <label class="field">Choose banner image<input id="bannerFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+     <button class="btn" id="uploadBannerBtn">＋ Upload banner</button>
+     <p class="muted" style="margin:10px 0 0">Images only. No titles, captions, numbers, links or text overlays.</p>
+    </div>
+    <div class="panel"><h2>Current banner images</h2><div id="bannersGrid" class="banner-grid"><div class="empty">Loading banners…</div></div></div>
+   </section>
+   <section id="partnersPage" class="hidden">
+    <div class="heading"><div><h1>JASCO supply partners</h1><p>Manage the physical shops and businesses that supply JASCO.</p></div><button class="btn" id="addPartnerBtn">＋ Add partner</button></div>
+    <div class="panel"><div class="tablewrap"><table class="table"><thead><tr><th>Partner</th><th>About</th><th>Status</th><th>Actions</th></tr></thead><tbody id="partnersBody"></tbody></table></div><div id="partnersEmpty" class="empty hidden">No supply partners found. Add a partner.</div></div>
+   </section>
+   <section id="ordersPage" class="hidden"><div class="heading"><div><h1>Orders & payment verification</h1><p>Order processing and Paystack verification.</p></div></div><div class="notice">Secure order/payment endpoints are not yet connected to this dashboard. Do not manually mark transfers as paid. Paystack webhook verification must remain authoritative.</div><div class="panel"><h2>Order management</h2><p class="muted">The original dashboard included order status, payment status, delivery controls and order tickets. These controls will be enabled after the secure order API is connected.</p></div></section>
+   <section id="customersPage" class="hidden"><div class="heading"><div><h1>Customers</h1><p>Customer account and order history overview.</p></div></div><div class="panel"><p class="muted">Customer records are not exposed directly to this browser dashboard. A role-protected server endpoint is required.</p></div></section>
+   <section id="chatsPage" class="hidden"><div class="heading"><div><h1>Customer conversations</h1><p>JASCO customer support inbox.</p></div></div><div class="panel"><p class="muted">The original dashboard's customer conversation view and reply controls are reserved for the secure chat backend. Messages and attachments will not be loaded from browser storage.</p></div></section>
+   <section id="financePage" class="hidden"><div class="heading"><div><h1>Finance overview</h1><p>Sales, procurement costs and operating expenses.</p></div></div><div class="notice">Financial figures are intentionally not estimated from customer selling prices alone.</div><div class="panel"><h2>Profit reporting</h2><p class="muted">To calculate reliable profit, the backend must securely record partner purchase costs, Paystack fees, delivery expenses, refunds and verified payments. Supplier costs must remain admin-only.</p></div></section>
+  </main>
+ </div>
 </div>
-
+<div id="modalBack" class="modalback hidden"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add product</h2><button class="close" id="closeModal">✕</button></div><form id="editForm"><div id="formFields"></div><div class="actions" style="justify-content:flex-end;margin-top:15px"><button type="button" class="btn ghost" id="cancelModal">Cancel</button><button class="btn" id="saveBtn">Save changes</button></div></form></div></div>
+<div id="toast" class="toast hidden"></div>
 <script>
-const SUPABASE_URL='https://cuqledfqgiauvuycpdrd.supabase.co';
-const SUPABASE_KEY='sb_publishable_W84j9zCUa8L3UuI4nljkyA_sS6YUrBt';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let currentUser=null;
-let products=[];
-let partners=[];
-
-const $=id=>document.getElementById(id);
-const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-
-function message(id,text,isError=false){
- $(id).textContent=text;
- $(id).style.color=isError?'#dc4657':'#15966b';
-}
-
-function showPage(name){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
- const page=$('page-'+name);
- if(page)page.classList.add('active');
- const button=document.querySelector('[data-page="'+name+'"]');
- if(button)button.classList.add('active');
- $('pageTitle').textContent=button?button.textContent.trim():name;
- $('sidebar').classList.remove('open');
-}
-
-document.querySelectorAll('.nav-btn').forEach(btn=>{
- btn.addEventListener('click',()=>showPage(btn.dataset.page));
-});
-$('menuToggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
-
-async function checkAdmin(){
- const {data:{session}}=await db.auth.getSession();
- if(!session)return false;
- const {data:{user}}=await db.auth.getUser();
- if(!user)return false;
- if(user.app_metadata?.role!=='admin'){
-  await db.auth.signOut();
-  $('loginError').textContent='This account is not authorized as an administrator.';
-  return false;
+(() => {
+ const SUPABASE_URL='https://cuqledfqgiauvuycpdrd.supabase.co';
+ const SUPABASE_KEY='sb_publishable_W84j9zCUa8L3UuI4nljkyA_sS6YUrBt';
+ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ let products=[],partners=[],banners=[],editKind='',editId=null;
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+ function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3200)}
+ function showApp(user){$('loginView').classList.add('hidden');$('app').classList.remove('hidden');$('adminEmail').textContent=user.email||'Authorised admin';loadData()}
+ function showLogin(){$('app').classList.add('hidden');$('loginView').classList.remove('hidden')}
+ async function checkSession(){const {data:{session}}=await db.auth.getSession();if(!session){showLogin();return}const {data:{user}}=await db.auth.getUser();if(user?.app_metadata?.role!=='admin'){await db.auth.signOut();$('loginError').textContent='This account does not have administrator permission.';showLogin();return}showApp(user)}
+ async function loadData(){
+  $('productsBody').innerHTML='<tr><td colspan="5">Loading…</td></tr>';$('partnersBody').innerHTML='<tr><td colspan="4">Loading…</td></tr>';
+  const [p,s,b]=await Promise.all([
+   db.from('jasco_products').select('*').order('created_at',{ascending:false}),
+   db.from('jasco_partners').select('*').order('created_at',{ascending:false}),
+   db.from('jasco_banners').select('*').order('created_at',{ascending:true})
+  ]);
+  if(p.error||s.error){toast((p.error||s.error).message);return}
+  products=p.data||[];partners=s.data||[];banners=b.error?[]:(b.data||[]);render();renderBanners();
+  if(b.error) toast('Banner storage is not set up yet. Run the Banner Ads SQL first.');
  }
- currentUser=user;
- $('loginScreen').style.display='none';
- $('adminApp').style.display='block';
- $('adminEmail').textContent=user.email||'Administrator';
- $('settingsEmail').textContent=user.email||'Administrator';
- await loadData();
- return true;
-}
 
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();
- $('loginError').textContent='Signing in...';
- const {error}=await db.auth.signInWithPassword({
-  email:$('email').value.trim(),
-  password:$('password').value
+ async function loadBanners(){
+  const {data,error}=await db.from('jasco_banners').select('*').order('created_at',{ascending:true});
+  if(error)throw error;banners=data||[];renderBanners();
+ }
+ function renderBanners(){
+  const box=$('bannersGrid');if(!box)return;
+  box.innerHTML=banners.length?banners.map(b=>`<div class="banner-card"><img src="${esc(b.image_url)}" alt="JASCO banner image"><div class="actions"><label class="smallbtn">Replace<input type="file" accept="image/jpeg,image/png,image/webp" data-replace-banner="${esc(b.id)}" hidden></label><button class="smallbtn red" data-remove-banner="${esc(b.id)}">Remove</button></div></div>`).join(''):'<div class="empty">No banner images uploaded yet.</div>';
+ }
+ async function uploadBannerFile(file,oldRow=null){
+  if(!file)throw new Error('Choose an image first.');
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Use a JPG, PNG or WEBP image.');
+  if(file.size>8*1024*1024)throw new Error('Image must be 8MB or smaller.');
+  const ext=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp';
+  const path=`banners/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+  const {error:upErr}=await db.storage.from('jasco-marketplace').upload(path,file,{upsert:false,contentType:file.type});
+  if(upErr)throw upErr;
+  const url=db.storage.from('jasco-marketplace').getPublicUrl(path).data.publicUrl;
+  if(oldRow){
+   const {error}=await db.from('jasco_banners').update({image_url:url,storage_path:path,updated_at:new Date().toISOString()}).eq('id',oldRow.id);
+   if(error){await db.storage.from('jasco-marketplace').remove([path]);throw error;}
+   if(oldRow.storage_path)await db.storage.from('jasco-marketplace').remove([oldRow.storage_path]);
+  }else{
+   const {error}=await db.from('jasco_banners').insert({image_url:url,storage_path:path,active:true});
+   if(error){await db.storage.from('jasco-marketplace').remove([path]);throw error;}
+  }
+  await loadBanners();
+ }
+ $('uploadBannerBtn').onclick=async()=>{
+  const btn=$('uploadBannerBtn');btn.disabled=true;
+  try{await uploadBannerFile($('bannerFile').files[0]);$('bannerFile').value='';toast('Banner uploaded successfully.');}
+  catch(err){toast(err.message||'Could not upload banner.')}
+  finally{btn.disabled=false;}
+ };
+ $('bannersGrid').addEventListener('change',async e=>{
+  const input=e.target.closest('input[data-replace-banner]');if(!input||!input.files?.[0])return;
+  const row=banners.find(x=>String(x.id)===input.dataset.replaceBanner);if(!row)return;
+  try{await uploadBannerFile(input.files[0],row);toast('Banner replaced successfully.');}
+  catch(err){toast(err.message||'Could not replace banner.')}
  });
- if(error){$('loginError').textContent=error.message;return;}
- const ok=await checkAdmin();
- if(!ok && !$('loginError').textContent)
-  $('loginError').textContent='Administrator access could not be confirmed.';
-});
-
-async function logout(){
- await db.auth.signOut();
- currentUser=null;
- $('adminApp').style.display='none';
- $('loginScreen').style.display='grid';
- $('password').value='';
-}
-$('logout').addEventListener('click',logout);
-
-async function loadData(){
- await Promise.all([loadPartners(),loadProducts()]);
-}
-
-async function loadPartners(){
- const {data,error}=await db.from('jasco_partners')
-  .select('*').order('created_at',{ascending:false});
- if(error){console.error(error);return;}
- partners=data||[];
- $('statPartners').textContent=partners.length;
- renderPartners();
- populatePartnerSelect();
-}
-
-async function loadProducts(){
- const {data,error}=await db.from('jasco_products')
-  .select('*').order('created_at',{ascending:false});
- if(error){console.error(error);return;}
- products=data||[];
- $('statProducts').textContent=products.length;
- renderProducts();
- populateRankingSelect();
-}
-
-function populatePartnerSelect(){
- $('productPartner').innerHTML='<option value="">Choose a partner</option>'+
- partners.filter(p=>p.active!==false).map(p=>
- `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`
- ).join('');
-}
-
-function populateRankingSelect(){
- $('rankingProduct').innerHTML='<option value="">Choose product</option>'+
- products.map(p=>`<option value="${p.id}">${escapeHTML(p.name)}</option>`).join('');
-}
-
-function renderProducts(){
- const search=$('productSearch').value.toLowerCase();
- const rows=products.filter(p=>
-  (p.name||'').toLowerCase().includes(search)||
-  (p.category||'').toLowerCase().includes(search)
- );
- $('productsTable').innerHTML=rows.map(p=>{
-  const partner=partners.find(x=>String(x.id)===String(p.partner_id));
-  return `<tr>
-   <td>${p.image_url?`<img src="${escapeHTML(p.image_url)}" alt="">`:'—'}</td>
-   <td>${escapeHTML(p.name)}</td>
-   <td>₦${Number(p.price||0).toLocaleString()}</td>
-   <td>${escapeHTML(p.category)}</td>
-   <td>${escapeHTML(partner?.name||'—')}</td>
-   <td><span class="badge">${p.active?'Active':'Inactive'}</span></td>
-   <td><div class="actions">
-    <button class="btn secondary" onclick="editProduct(${p.id})">Edit</button>
-    <button class="btn danger" onclick="deleteProduct(${p.id})">Delete</button>
-   </div></td>
-  </tr>`;
- }).join('')||'<tr><td colspan="7" class="empty">No products found.</td></tr>';
-}
-$('productSearch').addEventListener('input',renderProducts);
-
-function resetProductForm(){
- $('productForm').reset();
- $('productId').value='';
- $('productFormTitle').textContent='Add New Product';
- message('productMessage','');
-}
-
-function editProduct(id){
- const p=products.find(x=>Number(x.id)===Number(id));
- if(!p)return;
- $('productId').value=p.id;
- $('productName').value=p.name||'';
- $('productPrice').value=p.price||'';
- $('productCategory').value=p.category||'';
- $('productSubcategory').value=p.subcategory||'';
- $('productDescription').value=p.description||'';
- $('productPartner').value=p.partner_id||'';
- $('productFormTitle').textContent='Edit Product';
- showPage('products');
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-async function uploadProductImage(file){
- if(!file)return null;
- if(file.type!=='image/jpeg')throw new Error('Please use a JPG image.');
- if(file.size>8*1024*1024)throw new Error('Image must be smaller than 8 MB.');
- const path='products/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'');
- const {error}=await db.storage.from('jasco-marketplace').upload(path,file,{
-  contentType:'image/jpeg',upsert:false
+ $('bannersGrid').addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-remove-banner]');if(!btn)return;
+  const row=banners.find(x=>String(x.id)===btn.dataset.removeBanner);if(!row||!confirm('Remove this banner image?'))return;
+  btn.disabled=true;
+  try{
+   const {error}=await db.from('jasco_banners').delete().eq('id',row.id);if(error)throw error;
+   if(row.storage_path)await db.storage.from('jasco-marketplace').remove([row.storage_path]);
+   await loadBanners();toast('Banner removed.');
+  }catch(err){toast(err.message||'Could not remove banner.');btn.disabled=false;}
  });
- if(error)throw error;
- const {data}=db.storage.from('jasco-marketplace').getPublicUrl(path);
- return data.publicUrl;
-}
-
-$('productForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const submit=e.submitter;
- submit.disabled=true;
- message('productMessage','Saving product...');
- try{
-  const id=$('productId').value;
-  const payload={
-   name:$('productName').value.trim(),
-   price:Number($('productPrice').value),
-   category:$('productCategory').value.trim(),
-   subcategory:$('productSubcategory').value.trim()||null,
-   description:$('productDescription').value.trim(),
-   partner_id:$('productPartner').value,
-   active:true
-  };
-  if(!payload.partner_id)throw new Error('Choose a supply partner.');
-  if(!payload.name||!payload.category||payload.price<=0)
-   throw new Error('Enter a name, category and valid price.');
-  const file=$('productImage').files[0];
-  if(file)payload.image_url=await uploadProductImage(file);
-  let result;
-  if(id)result=await db.from('jasco_products').update(payload).eq('id',id);
-  else result=await db.from('jasco_products').insert(payload);
-  if(result.error)throw result.error;
-  message('productMessage','Product saved successfully.');
-  resetProductForm();
-  await loadProducts();
- }catch(err){message('productMessage',err.message,true);}
- finally{submit.disabled=false;}
-});
-
-async function deleteProduct(id){
- const p=products.find(x=>Number(x.id)===Number(id));
- if(!p||!confirm('Delete "'+p.name+'"?'))return;
- const {error}=await db.from('jasco_products').delete().eq('id',id);
- if(error){alert(error.message);return;}
- await loadProducts();
-}
-
-function renderPartners(){
- $('partnersTable').innerHTML=partners.map(p=>`
- <tr>
-  <td>${escapeHTML(p.name)}</td>
-  <td>${escapeHTML(p.about||'')}</td>
-  <td><span class="badge">${p.active===false?'Inactive':'Active'}</span></td>
-  <td><div class="actions">
-   <button class="btn secondary" onclick="editPartner('${String(p.id).replace(/'/g,"\\'")}')">Edit</button>
-   <button class="btn danger" onclick="togglePartner('${String(p.id).replace(/'/g,"\\'")}',${p.active!==false})">${p.active===false?'Activate':'Deactivate'}</button>
-  </div></td>
- </tr>`).join('')||'<tr><td colspan="4" class="empty">No partners yet.</td></tr>';
-}
-
-function resetPartnerForm(){
- $('partnerForm').reset();
- $('partnerId').value='';
- $('partnerFormTitle').textContent='Add Supply Partner';
- message('partnerMessage','');
-}
-
-function editPartner(id){
- const p=partners.find(x=>String(x.id)===String(id));
- if(!p)return;
- $('partnerId').value=p.id;
- $('partnerName').value=p.name||'';
- $('partnerImage').value=p.image_url||'';
- $('partnerAbout').value=p.about||'';
- $('partnerFormTitle').textContent='Edit Supply Partner';
- showPage('partners');
-}
-
-$('partnerForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const submit=e.submitter;
- submit.disabled=true;
- message('partnerMessage','Saving partner...');
- try{
-  const id=$('partnerId').value;
-  const payload={
-   name:$('partnerName').value.trim(),
-   image_url:$('partnerImage').value.trim()||null,
-   about:$('partnerAbout').value.trim()
-  };
-  if(!payload.name)throw new Error('Enter a business name.');
-  const result=id
-   ?await db.from('jasco_partners').update(payload).eq('id',id)
-   :await db.from('jasco_partners').insert({
-     id:'partner-'+crypto.randomUUID(),...payload,active:true
-    });
-  if(result.error)throw result.error;
-  message('partnerMessage','Partner saved successfully.');
-  resetPartnerForm();
-  await loadPartners();
- }catch(err){message('partnerMessage',err.message,true);}
- finally{submit.disabled=false;}
-});
-
-async function togglePartner(id,currentlyActive){
- const action=currentlyActive?'deactivate':'activate';
- if(!confirm('Are you sure you want to '+action+' this partner?'))return;
- const {error}=await db.from('jasco_partners')
-  .update({active:!currentlyActive}).eq('id',id);
- if(error){alert(error.message);return;}
- await loadPartners();
-}
-
-$('bannerForm').addEventListener('submit',e=>{
- e.preventDefault();
- $('bannerMessage').textContent='Banner form prepared. Database and storage connection required before publishing.';
-});
-$('promotionForm').addEventListener('submit',e=>{
- e.preventDefault();
- alert('Promotion backend setup is required before this promotion can be saved or applied to checkout.');
-});
-$('rankingAdd').addEventListener('click',()=>{
- alert('Ranking backend setup is required before this ranking can be published.');
-});
-
-checkAdmin();
+ function render(){
+  $('statProducts').textContent=products.filter(x=>x.active).length;$('statPartners').textContent=partners.filter(x=>x.active).length;
+  $('productsBody').innerHTML=products.map(p=>`<tr><td><div class="item"><img class="thumb" src="${esc(p.image_url||'')}" onerror="this.style.visibility='hidden'"><span><b>${esc(p.name)}</b><br><small class="muted">#${p.id}</small></span></div></td><td>${money(p.price)}</td><td>${esc(p.category||'—')}</td><td><span class="badge ${p.active?'':'off'}">${p.active?'Active':'Inactive'}</span></td><td><div class="actions"><button class="smallbtn" data-edit-product="${p.id}">Edit</button><button class="smallbtn" data-toggle-product="${p.id}">${p.active?'Deactivate':'Activate'}</button><button class="smallbtn red" data-delete-product="${p.id}">Delete</button></div></td></tr>`).join('');
+  $('productsEmpty').classList.toggle('hidden',products.length>0);
+  $('partnersBody').innerHTML=partners.map(s=>`<tr><td><div class="item"><img class="thumb" src="${esc(s.image_url||'')}" onerror="this.style.visibility='hidden'"><b>${esc(s.name)}</b></div></td><td>${esc(s.about||'—')}</td><td><span class="badge ${s.active?'':'off'}">${s.active?'Active':'Inactive'}</span></td><td><div class="actions"><button class="smallbtn" data-edit-partner="${esc(s.id)}">Edit</button><button class="smallbtn" data-toggle-partner="${esc(s.id)}">${s.active?'Deactivate':'Activate'}</button><button class="smallbtn red" data-delete-partner="${esc(s.id)}">Delete</button></div></td></tr>`).join('');
+  $('partnersEmpty').classList.toggle('hidden',partners.length>0);
+  $('recentProducts').innerHTML=products.slice(0,5).map(p=>`<div class="item" style="padding:8px 0"><img class="thumb" src="${esc(p.image_url||'')}" onerror="this.style.visibility='hidden'"><span><b>${esc(p.name)}</b><br><small class="muted">${money(p.price)} · ${esc(p.category||'')}</small></span></div>`).join('')||'No products yet.';
+ }
+ function page(name){if(name==='banners')loadBanners().catch(e=>toast(e.message));document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));$(name+'Page').classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===name))}
+ document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+ document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.goto)));
+ $('refreshBtn').onclick=loadData;
+ $('logoutBtn').onclick=async()=>{await db.auth.signOut();showLogin()};
+ $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginError').textContent='';const f=new FormData(e.target);const {data,error}=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){$('loginError').textContent=error.message;return}if(data.user?.app_metadata?.role!=='admin'){await db.auth.signOut();$('loginError').textContent='This account is not authorised as an administrator.';return}showApp(data.user)};
+ function openModal(kind,row=null){editKind=kind;editId=row?.id??null;$('modalTitle').textContent=(row?'Edit ':'Add ')+(kind==='product'?'product':'supply partner');let fields='';
+  if(kind==='product'){fields=`<div class="formgrid"><label class="field span2">Product name<input name="name" required maxlength="160" value="${esc(row?.name||'')}"></label><label class="field">Selling price (₦)<input name="price" type="number" min="0" step="0.01" required value="${esc(row?.price??'')}"></label><label class="field">Category<input name="category" required value="${esc(row?.category||'')}"></label><label class="field">Subcategory<input name="subcategory" value="${esc(row?.subcategory||'')}"></label><label class="field">Supply partner<select name="partner_id"><option value="">Select partner</option>${partners.map(s=>`<option value="${esc(s.id)}" ${row?.partner_id===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label><label class="field span2">Description<textarea name="description" rows="3">${esc(row?.description||'')}</textarea></label><label class="field span2">Product image<input name="image" type="file" accept="image/*"><small class="muted">Upload to JASCO marketplace storage. Leave empty to keep the existing image.</small></label><label class="field"><span><input name="active" type="checkbox" ${row?.active!==false?'checked':''}> Active and visible</span></label></div>`}
+  else{fields=`<div class="formgrid"><label class="field span2">Partner name<input name="name" required maxlength="160" value="${esc(row?.name||'')}"></label><label class="field span2">About / business description<textarea name="about" rows="4">${esc(row?.about||'')}</textarea></label><label class="field span2">Partner image<input name="image" type="file" accept="image/*"><small class="muted">Optional image stored in JASCO marketplace storage.</small></label><label class="field"><span><input name="active" type="checkbox" ${row?.active!==false?'checked':''}> Active partner</span></label></div>`}
+  $('formFields').innerHTML=fields;$('modalBack').classList.remove('hidden');
+ }
+ function closeModal(){$('modalBack').classList.add('hidden')}
+ $('closeModal').onclick=$('cancelModal').onclick=closeModal;
+ $('addProductBtn').onclick=()=>openModal('product');$('addPartnerBtn').onclick=()=>openModal('partner');
+ async function uploadImage(file,folder){if(!file)return null;const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${folder}/${Date.now()}-${clean}`;const {error}=await db.storage.from('jasco-marketplace').upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return db.storage.from('jasco-marketplace').getPublicUrl(path).data.publicUrl}
+ $('editForm').onsubmit=async e=>{e.preventDefault();const btn=$('saveBtn');btn.disabled=true;try{const f=new FormData(e.target);let payload={name:String(f.get('name')||'').trim(),active:f.get('active')==='on'};if(editKind==='product'){payload.price=Number(f.get('price'));payload.category=String(f.get('category')||'').trim();payload.subcategory=String(f.get('subcategory')||'').trim()||null;payload.partner_id=String(f.get('partner_id')||'')||null;payload.description=String(f.get('description')||'').trim();}else payload.about=String(f.get('about')||'').trim();const file=f.get('image');if(file&&file.size){payload.image_url=await uploadImage(file,editKind==='product'?'products':'partners')}const table=editKind==='product'?'jasco_products':'jasco_partners';let q=editId?db.from(table).update(payload).eq('id',editId):db.from(table).insert(payload);const {error}=await q;if(error)throw error;closeModal();toast('Saved successfully.');await loadData()}catch(err){toast(err.message||'Unable to save. Check permissions and storage access.')}finally{btn.disabled=false}};
+ document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;try{
+  if(t.dataset.editProduct){openModal('product',products.find(x=>String(x.id)===t.dataset.editProduct))}
+  if(t.dataset.editPartner){openModal('partner',partners.find(x=>String(x.id)===t.dataset.editPartner))}
+  if(t.dataset.toggleProduct){const row=products.find(x=>String(x.id)===t.dataset.toggleProduct);const {error}=await db.from('jasco_products').update({active:!row.active}).eq('id',row.id);if(error)throw error;await loadData();toast('Product status updated.')}
+  if(t.dataset.togglePartner){const row=partners.find(x=>x.id===t.dataset.togglePartner);const {error}=await db.from('jasco_partners').update({active:!row.active}).eq('id',row.id);if(error)throw error;await loadData();toast('Partner status updated.')}
+  if(t.dataset.deleteProduct&&confirm('Delete this product from the JASCO catalogue?')){const {error}=await db.from('jasco_products').delete().eq('id',t.dataset.deleteProduct);if(error)throw error;await loadData();toast('Product deleted.')}
+  if(t.dataset.deletePartner&&confirm('Delete this supply partner? Products linked to it may prevent deletion.')){const {error}=await db.from('jasco_partners').delete().eq('id',t.dataset.deletePartner);if(error)throw error;await loadData();toast('Partner deleted.')}
+ }catch(err){toast(err.message||'Action failed. Check admin permissions.') }});
+ db.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin()});
+ checkSession();
+})();
 </script>
-</body>
-</html>
+</body></html>
