@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JASCO | Administration</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f9;font-family:Arial,sans-serif;color:#171923}
+header{background:#151515;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+header strong{font-size:23px;color:#ff6500}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:#ff6500;color:white;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #ddd;border-radius:9px;background:white}
+.container{max-width:1100px;margin:auto;padding:20px}
+.card{background:white;padding:20px;border-radius:15px;margin-bottom:18px;box-shadow:0 3px 15px #0000000b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
+.stat{background:#fff1e8;border-radius:13px;padding:18px}
+.stat b{font-size:25px;display:block;margin-top:10px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+nav button{background:#222}
+nav button.active{background:#ff6500}
+table{width:100%;border-collapse:collapse;min-width:550px}
+td,th{text-align:left;padding:12px;border-bottom:1px solid #eee}
+.tablewrap{overflow:auto}
+.hidden{display:none!important}
+h2{font-size:19px}
+small{color:#777}
+.danger{background:#d93030}
+.secondary{background:#333}
+#message{padding:12px;border-radius:8px;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<header>
+<strong>JASCO ADMIN</strong>
+<button id="logout" class="hidden">Logout</button>
+</header>
+
+<div class="container">
+
+<section id="login" class="card" style="max-width:420px;margin:60px auto">
+<h2>Administrator Login</h2>
+<p><small>Private JASCO management portal</small></p>
+<form id="loginForm">
+<label>Email address</label>
+<input id="email" type="email" required>
+<label>Password</label>
+<input id="password" type="password" required>
+<button style="width:100%">Sign in</button>
+</form>
+<p id="loginMessage"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<h2>Marketplace Overview</h2>
+
+<div class="grid">
+<div class="stat">Products<b id="productCount">0</b></div>
+<div class="stat">Supply Partners<b id="partnerCount">0</b></div>
+<div class="stat">Dashboard<b>Active</b></div>
+</div>
+
+<nav style="margin-top:22px">
+<button class="active" data-tab="overview">Overview</button>
+<button data-tab="products">Products</button>
+<button data-tab="partners">Supply Partners</button>
+</nav>
+
+<div id="overview" class="card">
+<h2>Welcome to JASCO Administration</h2>
+<p>Manage your centrally operated marketplace from here.</p>
+<p>Use the Products section to add and manage products.</p>
+<p>Use Supply Partners to manage the physical shops supplying JASCO.</p>
+</div>
+
+<div id="products" class="hidden">
+
+<div class="card">
+<h2 id="productTitle">Add New Product</h2>
+<form id="productForm">
+<input type="hidden" id="productId">
+
+<label>Product name</label>
+<input id="pName" required maxlength="180">
+
+<label>Selling price (₦)</label>
+<input id="pPrice" type="number" min="1" step="0.01" required>
+
+<label>Category</label>
+<select id="pCategory" required>
+<option value="">Select category</option>
+<option>Electronics & Technology</option>
+<option>Fashion & Clothing</option>
+<option>Beauty & Personal Care</option>
+<option>Home & Furniture</option>
+<option>Home Appliances</option>
+<option>Food & Groceries</option>
+<option>Supermarket & Household Essentials</option>
+<option>Health & Medical Supplies</option>
+<option>Baby, Kids & Toys</option>
+<option>Sports & Fitness</option>
+<option>Automotive & Motorcycle</option>
+<option>Building & Construction</option>
+<option>Books, Education & Office Supplies</option>
+<option>Industrial & Business Equipment</option>
+<option>Agriculture & Farming</option>
+<option>Power & Renewable Energy</option>
+<option>Travel & Luggage</option>
+<option>Gifts, Events & Lifestyle</option>
+<option>Security & Safety</option>
+<option>Other Categories</option>
+</select>
+
+<label>Supply partner</label>
+<select id="pPartner" required></select>
+
+<label>Product description</label>
+<textarea id="pDescription" rows="3"></textarea>
+
+<label>Product image URL</label>
+<input id="pImage" type="url" placeholder="https://...">
+
+<button type="submit">Save Product</button>
+<button type="button" class="secondary" id="cancelEdit">Cancel</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Product Catalogue</h2>
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th>Product</th><th>Price</th><th>Category</th><th>Actions</th>
+</tr></thead>
+<tbody id="productRows"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div id="partners" class="hidden">
+
+<div class="card">
+<h2>Add Supply Partner</h2>
+<form id="partnerForm">
+<label>Partner ID</label>
+<input id="partnerId" required placeholder="Example: shop001">
+
+<label>Shop name</label>
+<input id="partnerName" required>
+
+<label>About the shop</label>
+<textarea id="partnerAbout"></textarea>
+
+<button>Add Supply Partner</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Supply Partners</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Shop</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="partnerRows"></tbody>
+</table>
+</div>
+</div>
+
+</div>
+</section>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://cuqledfqgiauvuycpdrd.supabase.co';
+
+/* Public publishable key already used by the JASCO storefront.
+   Never replace this with a secret or service-role key. */
+const SUPABASE_KEY = 'sb_publishable_W84j9zCUa8L3UuI4nljkyA_sS6YUrBt';
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+function message(text){
+  $('loginMessage').textContent=text;
+}
+
+function escapeHTML(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+async function start(){
+  const {data:{session}}=await db.auth.getSession();
+  if(session) await checkAdmin();
+}
+
+async function checkAdmin(){
+  const {data:{user}}=await db.auth.getUser();
+
+  if(!user){
+    $('login').classList.remove('hidden');
+    $('dashboard').classList.add('hidden');
+    return;
+  }
+
+  if(user.app_metadata?.role!=='admin'){
+    await db.auth.signOut();
+    message('Access denied. This account is not a JASCO administrator.');
+    $('login').classList.remove('hidden');
+    $('dashboard').classList.add('hidden');
+    return;
+  }
+
+  $('login').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  $('logout').classList.remove('hidden');
+
+  await loadData();
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  message('Signing in...');
+
+  const {error}=await db.auth.signInWithPassword({
+    email:$('email').value.trim(),
+    password:$('password').value
+  });
+
+  if(error){message(error.message);return;}
+  await checkAdmin();
+});
+
+$('logout').onclick=async()=>{
+  await db.auth.signOut();
+  location.reload();
+};
+
+document.querySelectorAll('nav button').forEach(button=>{
+  button.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    button.classList.add('active');
+
+    ['overview','products','partners'].forEach(id=>{
+      $(id).classList.toggle('hidden',id!==button.dataset.tab);
+    });
+  };
+});
+
+async function loadData(){
+  const [products,partners]=await Promise.all([
+    db.from('jasco_products').select('*').order('created_at',{ascending:false}),
+    db.from('jasco_partners').select('*').order('created_at',{ascending:false})
+  ]);
+
+  if(products.error) throw products.error;
+  if(partners.error) throw partners.error;
+
+  $('productCount').textContent=products.data.length;
+  $('partnerCount').textContent=partners.data.length;
+
+  $('partnerRows').innerHTML=partners.data.map(p=>`
+    <tr>
+      <td>${escapeHTML(p.name)}</td>
+      <td>${p.active?'Active':'Inactive'}</td>
+      <td><button class="danger" onclick="togglePartner('${escapeHTML(p.id)}',${!p.active})">${p.active?'Deactivate':'Activate'}</button></td>
+    </tr>`).join('');
+
+  $('pPartner').innerHTML=partners.data.filter(p=>p.active)
+    .map(p=>`<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
+
+  $('productRows').innerHTML=products.data.map(p=>`
+    <tr>
+      <td>${escapeHTML(p.name)}</td>
+      <td>₦${Number(p.price).toLocaleString('en-NG')}</td>
+      <td>${escapeHTML(p.category)}</td>
+      <td>
+        <button onclick="editProduct(${p.id})">Edit</button>
+        <button class="danger" onclick="deleteProduct(${p.id})">Delete</button>
+      </td>
+    </tr>`).join('');
+}
+
+$('partnerForm').onsubmit=async e=>{
+  e.preventDefault();
+
+  const {error}=await db.from('jasco_partners').insert({
+    id:$('partnerId').value.trim(),
+    name:$('partnerName').value.trim(),
+    about:$('partnerAbout').value.trim(),
+    active:true
+  });
+
+  if(error){alert(error.message);return;}
+
+  e.target.reset();
+  await loadData();
+  alert('Supply partner added.');
+};
+
+window.togglePartner=async(id,active)=>{
+  if(!confirm('Change this partner status?'))return;
+  const {error}=await db.from('jasco_partners').update({active}).eq('id',id);
+  if(error){alert(error.message);return;}
+  await loadData();
+};
+
+$('productForm').onsubmit=async e=>{
+  e.preventDefault();
+
+  const id=$('productId').value;
+  const product={
+    name:$('pName').value.trim(),
+    price:Number($('pPrice').value),
+    category:$('pCategory').value,
+    partner_id:$('pPartner').value,
+    description:$('pDescription').value.trim(),
+    image_url:$('pImage').value.trim()||null,
+    active:true
+  };
+
+  if(!product.partner_id){
+    alert('Add a supply partner first.');
+    return;
+  }
+
+  let result;
+
+  if(id){
+    result=await db.from('jasco_products').update(product).eq('id',id);
+  }else{
+    result=await db.from('jasco_products').insert(product);
+  }
+
+  if(result.error){alert(result.error.message);return;}
+
+  e.target.reset();
+  $('productId').value='';
+  $('productTitle').textContent='Add New Product';
+
+  await loadData();
+  alert('Product saved successfully.');
+};
+
+window.editProduct=async id=>{
+  const {data,error}=await db.from('jasco_products').select('*').eq('id',id).single();
+  if(error){alert(error.message);return;}
+
+  $('productId').value=data.id;
+  $('pName').value=data.name;
+  $('pPrice').value=data.price;
+  $('pCategory').value=data.category;
+  $('pPartner').value=data.partner_id;
+  $('pDescription').value=data.description||'';
+  $('pImage').value=data.image_url||'';
+  $('productTitle').textContent='Edit Product';
+
+  document.querySelector('[data-tab="products"]').click();
+  window.scrollTo(0,0);
+};
+
+window.deleteProduct=async id=>{
+  if(!confirm('Permanently delete this product?'))return;
+
+  const {error}=await db.from('jasco_products').delete().eq('id',id);
+  if(error){alert(error.message);return;}
+
+  await loadData();
+};
+
+$('cancelEdit').onclick=()=>{
+  $('productForm').reset();
+  $('productId').value='';
+  $('productTitle').textContent='Add New Product';
+};
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'){
+    $('dashboard').classList.add('hidden');
+    $('login').classList.remove('hidden');
+  }
+});
+
+start().catch(error=>{
+  console.error(error);
+  alert('Could not load administration data: '+error.message);
+});
+</script>
+</body>
+</html>
