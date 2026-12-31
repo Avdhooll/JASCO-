@@ -1189,6 +1189,20 @@ body .acc-quick img.wa-logo{object-fit:contain;border-radius:0}
 body .rank-row:not(.all) .rbox{flex-basis:calc((100% - 27px)/3.3)}
 body .top .logo img{filter:drop-shadow(.6px 0 0 rgba(17,18,22,.75)) drop-shadow(-.6px 0 0 rgba(17,18,22,.75)) drop-shadow(0 -.6px 0 rgba(17,18,22,.75)) drop-shadow(0 1.2px 0 rgba(17,18,22,.85))!important}
 </style>
+<style>
+body .lens-btn{width:26px!important;height:26px!important;border-radius:8px!important}.lens-btn svg{width:15px;height:15px}
+body header.top.jasco-topbar .search{border:1.5px solid var(--edge)!important;box-shadow:0 3px 0 var(--edge)!important}
+#orderForm .field{font-size:12px;margin-bottom:8px}#orderForm :is(input,textarea){font-size:14px!important;padding:8px 12px!important;min-height:38px!important;border-radius:12px!important}#orderForm textarea{height:56px}
+#orderForm :is(input,textarea):not(:placeholder-shown):valid,#orderForm :is(input,textarea)[value]:not([value=""]):valid{border-color:#16804a!important;box-shadow:0 0 0 1px #16804a!important;outline-color:#16804a}
+body #orderForm [data-locate]{width:auto;display:flex;align-items:center;gap:8px;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;font-size:12px;padding:0;margin:0 0 10px;min-height:0}
+.loc-dot{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--edge);box-shadow:0 2px 0 var(--edge);background:#fff}.loc-dot svg{width:16px;height:16px}
+.cancel-order{display:block;margin:12px 0 4px auto;border:1.5px solid #b3261e;background:#fff;color:#b3261e;border-radius:99px;padding:7px 14px;font-weight:700;font-size:12px}
+.chat-faq{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;flex:none}.chat-faq button{flex:none;border:1.5px solid var(--edge);border-radius:99px;background:#fff;padding:7px 12px;font-size:12px;font-weight:700}
+[data-set]{margin-bottom:20px}[data-star]{font-size:24px;border:0;background:none;color:#c24a00}
+#sx{position:fixed;inset:0;margin:auto;max-width:560px;z-index:999;background:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px;overflow:auto}#sx[hidden]{display:none}
+#sx form{display:flex;gap:8px}#sx input{flex:1;min-width:0;border:1.5px solid var(--edge);box-shadow:0 3px 0 var(--edge);border-radius:99px;padding:10px 16px;font-size:16px}#sx button{border:0;background:none;font-weight:700;padding:8px}#sx li button{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:13px 4px}#sx ul{list-style:none;padding:0}
+</style>
+<style>body #orderForm [data-locate][data-locate]:not(#_):not(#__):not(#___){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important;min-height:0!important;width:max-content!important;border-radius:0!important;color:var(--ink)!important}body #orderForm [data-locate][data-locate]:not(#_):not(#__)::after{display:none!important}</style>
 </head>
 <body>
   <div class="app">
@@ -1259,7 +1273,7 @@ const SOCIAL_LINKS = { Instagram: '', X: '', TikTok: '', Facebook: '' };
 
 const CATEGORIES = [["electronics", "Electronics & Technology", "📱"], ["fashion", "Fashion & Clothing", "👗"], ["beauty", "Beauty & Personal Care", "💄"], ["home", "Home & Furniture", "🛋️"], ["appliances", "Home Appliances", "🔌"], ["food", "Food & Groceries", "🥫"], ["supermarket", "Supermarket & Household Essentials", "🛒"], ["health", "Health & Medical Supplies", "🩺"], ["kids", "Baby, Kids & Toys", "🧸"], ["sports", "Sports & Fitness", "⚽"], ["auto", "Automotive & Motorcycle", "🏍️"], ["building", "Building & Construction", "🧱"], ["books", "Books, Education & Office Supplies", "📚"], ["industrial", "Industrial & Business Equipment", "🏭"], ["agriculture", "Agriculture & Farming", "🌾"], ["power", "Power & Renewable Energy", "☀️"], ["travel", "Travel & Luggage", "🧳"], ["gifts", "Gifts, Events & Lifestyle", "🎁"], ["security", "Security & Safety", "🛡️"], ["other", "Other Categories", "📦"]].map(([id, name, emoji]) => ({ id, name, label: [name],
   image: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="110"><text x="60" y="76" font-size="62" text-anchor="middle">${emoji}</text></svg>`) }));
-const SUBCATEGORIES = {"electronics": ["Phones & Tablets", "Computers & Laptops", "Televisions & Video", "Audio & Speakers", "Phone Accessories"], "fashion": ["Men's Clothing", "Women's Clothing", "Shoes & Sandals", "Fabrics & Ankara", "Bags, Watches & Jewellery"], "beauty": ["Skin Care", "Hair Care", "Makeup", "Perfumes", "Personal Hygiene"], "home": ["Living Room", "Bedroom", "Kitchen & Dining", "Home Decor", "Flasks & Storage"], "appliances": ["Fans & Air Conditioners", "Fridges & Freezers", "Cookers & Ovens", "Washing Machines", "Small Appliances"], "food": ["Rice & Grains", "Cooking Oil & Spices", "Drinks & Beverages", "Snacks & Sweets", "Fresh Foods"], "supermarket": ["Cleaning Supplies", "Laundry", "Paper Products", "Kitchen Essentials"], "health": ["Medical Devices", "First Aid", "Vitamins & Supplements", "Mobility Aids"], "kids": ["Baby Care", "Kids Clothing", "Toys & Games", "Feeding & Nursery"], "sports": ["Gym Equipment", "Team Sports", "Sportswear", "Outdoor Sports"], "auto": ["Car Accessories", "Spare Parts", "Motorcycle Parts", "Oils & Fluids", "Tyres & Batteries"], "building": ["Tools", "Electrical", "Plumbing", "Paints", "Cement & Blocks"], "books": ["Books", "School Supplies", "Office Supplies", "Printers & Ink"], "industrial": ["Machinery", "Shop Equipment", "Packaging", "Safety Gear"], "agriculture": ["Seeds & Seedlings", "Fertilisers", "Farm Tools", "Animal Feed"], "power": ["Generators", "Inverters", "Solar Panels", "Batteries", "Stabilisers"], "travel": ["Suitcases", "Backpacks", "Travel Accessories"], "gifts": ["Gifts", "Party & Events", "Weddings", "Art & Crafts"], "security": ["CCTV & Cameras", "Locks & Safes", "Alarms", "Fire Safety"], "other": ["New Arrivals", "Miscellaneous"]};
+const SUBCATEGORIES = {"electronics": ["Phones & Tablets", "Computers & Laptops", "Televisions & Video", "Audio & Speakers", "Phone Accessories"], "fashion": ["Men's Clothing", "Women's Clothing", "Shoes & Sandals", "Fabrics & Ankara", "Bags, Watches & Jewellery"], "beauty": ["Skin Care", "Hair Care", "Makeup", "Perfumes", "Personal Hygiene"], "home": ["Living Room", "Bedroom", "Kitchen & Dining", "Home Decor", "Flasks & Storage"], "appliances": ["Fans & Air Conditioners", "Fridges & Freezers", "Cookers & Ovens", "Washing Machines", "Small Appliances"], "food": ["Rice & Grains", "Cooking Oil & Spices", "Drinks & Beverages", "Snacks & Sweets", "Fresh Foods"], "supermarket": ["Cleaning Supplies", "Laundry", "Paper Products", "Kitchen Essentials"], "health": ["Medical Devices", "First Aid", "Vitamins & Supplements", "Mobility Aids"], "kids": ["Baby Care", "Kids Clothing", "Toys & Games", "Feeding & Nursery"], "sports": ["Gym Equipment", "Team Sports", "Sportswear", "Outdoor Sports"], "auto": ["Car Accessories", "Spare Parts", "Motorcycle Parts", "Oils & Fluids", "Tyres & Batteries", "Cars", "Motorcycles", "Tricycles (Keke)", "Bicycles"], "building": ["Tools", "Electrical", "Plumbing", "Paints", "Cement & Blocks"], "books": ["Books", "School Supplies", "Office Supplies", "Printers & Ink"], "industrial": ["Machinery", "Shop Equipment", "Packaging", "Safety Gear"], "agriculture": ["Seeds & Seedlings", "Fertilisers", "Farm Tools", "Animal Feed"], "power": ["Generators", "Inverters", "Solar Panels", "Batteries", "Stabilisers"], "travel": ["Suitcases", "Backpacks", "Travel Accessories"], "gifts": ["Gifts", "Party & Events", "Weddings", "Art & Crafts"], "security": ["CCTV & Cameras", "Locks & Safes", "Alarms", "Fire Safety"], "other": ["New Arrivals", "Miscellaneous"]};
 // Moves products and banners saved with the old four categories into the new list.
 const OLD_CATEGORIES = { thermos: 'home', fabrics: 'fashion', shoes: 'fashion', ankara: 'fashion' };
 const tidy = v => String(v || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
@@ -1595,16 +1609,18 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
   }
   // Items ranked by units sold in orders whose payment has been confirmed; newest first when equal.
   function rankPos(id) { const i = load('jasco.toprank', []).indexOf(id); return i < 0 ? 99 : i; }
+  const extra = () => load('jasco.extra', {});
+  const isStar = p => extra()[p.id]?.star ? 1 : 0;
+  function localSold() { const n = {}; orders.filter(o => o.paymentStatus === 'verified' && o.orderStatus !== 'cancelled').forEach(o => o.items.forEach(i => { n[i.productId] = (n[i.productId] || 0) + i.qty; })); return n; }
   function rankedItems() {
-    const sold = {};
-    orders.filter(o => o.paymentStatus === 'verified').forEach(o => o.items.forEach(i => { sold[i.productId] = (sold[i.productId] || 0) + i.qty; }));
-    return catalogue.map(p => ({ ...p, sold: sold[p.id] || 0 })).sort((a, b) => rankPos(a.id) - rankPos(b.id) || b.sold - a.sold || b.id - a.id);
+    const n = localSold(), x = extra();
+    return catalogue.map(p => ({ ...p, sold: x[p.id]?.sold ?? n[p.id] ?? 0 })).filter(p => p.sold > 0 || isStar(p) || rankPos(p.id) < 99).sort((a, b) => rankPos(a.id) - rankPos(b.id) || isStar(b) - isStar(a) || b.sold - a.sold);
   }
   const rankBox = p => `<a class="rbox" href="#shop/${encodeURIComponent(p.shop)}"><img src="${img(p.image)}" alt="" loading="lazy"><b>${esc(p.name)}</b><span>${esc(shop(p.shop)?.name || 'JASCO MART')}</span><em>&#128293; ${p.sold} sold</em></a>`;
   const openRank = '<div class="rbox open-spot"><i class="ph">+</i><b>Your item</b><span>Open spot</span><em>&#128293; &ndash;</em></div>';
   function topRanking() {
     const top = rankedItems().slice(0, 5);
-    return `<div class="rank-head"><h2>Top Ranking</h2><a href="#ranking">See all &#8594;</a></div><div class="rank-row">${top.map(rankBox).join('')}${openRank.repeat(5 - top.length)}</div>`;
+    return `<div class="rank-head"><h2>Top Ranking</h2><a href="#ranking">See all &#8594;</a></div><div class="rank-row">${top.map(rankBox).join('')}${openRank.repeat(Math.max(0, 5 - top.length))}</div>`;
   }
   const rankingScreen = () => `<div class="page">${back()}<h1>Top Ranking</h1><div class="rank-row all">${rankedItems().slice(0, 100).map(rankBox).join('') || openRank.repeat(5)}</div></div>`;
   // Long product lists load in batches as the customer scrolls, so thousands of items stay smooth.
@@ -1618,7 +1634,7 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
     return box.repeat(Math.max(0, SLOTS - used));
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-slot]')) { admTab = 'products'; admEdit = null; } });
-  function feedGrid(list) {
+  function feedGrid(list) { list = [...list].sort((a, b) => isStar(b) - isStar(a));
     feed = list;
     const key = location.hash + sortBy + JSON.stringify(filters); if (feedKey !== key) { feedKey = key; feedShown = BATCH; }
     if (!list.length && narrowed()) return '<p class="rank-empty no-match">No products match these filters.</p>';
@@ -1698,12 +1714,13 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
     return adminUnlocked ? `<a class="ubox empty-box" href="#admin" data-up="${cat}" data-sub="${esc(sub)}">${inner}</a>` : `<div class="ubox empty-box">${inner}</div>`;
   }
   function categories(arg) {
-    const c = CATEGORIES.find(x => x.id === arg) || CATEGORIES[0];
+    const count = x => catalogue.filter(p => p.category === x.id).length, ordered = [...CATEGORIES].sort((a, b) => count(b) - count(a));
+    const c = CATEGORIES.find(x => x.id === arg) || ordered[0];
     const items = catalogue.filter(p => p.category === c.id).sort((a, b) => b.id - a.id);
     const section = (title, href, list, sub) => !list.length && !adminUnlocked ? '' : `<section class="sec"><div class="sec-head"><h2>${esc(title)}</h2><a href="${href}">See All</a></div><div class="sec-grid">${list.map(p => `<button type="button" class="ubox" data-open="${p.id}"><span class="up-pic"><img src="${img(p.image)}" alt="" loading="lazy"></span><b>${esc(p.name)}</b></button>`).join('')}${adminUnlocked ? uploadBox(c.id, sub).repeat(list.length < 3 ? 3 - list.length : 0) : ''}</div></section>`;
     const subs = SUBCATEGORIES[c.id] || [];
     const loose = items.filter(p => !subs.includes(p.sub));
-    return `<div class="split"><nav class="rail" aria-label="Categories">${CATEGORIES.map(x => `<a href="#categories/${x.id}" aria-current="${x === c}">${esc(x.name)}</a>`).join('')}</nav><div class="pane"><div class="pane-head"><h1>${esc(c.name)}</h1><button type="button" class="filter-btn" data-filter="open" data-cat="${c.id}" aria-label="Sort and filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg>${activeFilters() ? `<i>${activeFilters()}</i>` : ''}</button></div>${loose.length ? section('Latest', '#category/' + c.id, loose, '') : ''}${subs.map((sub, n) => section(sub, subLink(c.id, n), items.filter(p => p.sub === sub), sub)).join('')}${!items.length && !adminUnlocked ? '<p class="rank-empty">No products here yet.</p>' : ''}</div></div>`;
+    return `<div class="split"><nav class="rail" aria-label="Categories">${ordered.map(x => `<a href="#categories/${x.id}" aria-current="${x === c}">${esc(x.name)}</a>`).join('')}</nav><div class="pane"><div class="pane-head"><h1>${esc(c.name)}</h1><button type="button" class="filter-btn" data-filter="open" data-cat="${c.id}" aria-label="Sort and filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg>${activeFilters() ? `<i>${activeFilters()}</i>` : ''}</button></div>${loose.length ? section('Latest', '#category/' + c.id, loose, '') : ''}${subs.map((sub, n) => [sub, n, items.filter(p => p.sub === sub)]).sort((x, y) => (y[2].length > 0) - (x[2].length > 0)).map(([sub, n, list]) => section(sub, subLink(c.id, n), list, sub)).join('')}${!items.length && !adminUnlocked ? '<p class="rank-empty">No products here yet.</p>' : ''}</div></div>`;
   }
   function subScreen(cat, n) {
     const c = CATEGORIES.find(x => x.id === cat), sub = SUBCATEGORIES[cat]?.[Number(n)];
@@ -1733,7 +1750,7 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
     const head='<div class="cart-orders"><h2>Orders</h2>';
     if(!isSignedIn()) return head+'<p class="sub">Log in to see and track your orders.</p><a class="btn alt" href="#login?next=cart">Log in</a></div>';
     const list=customerOrders();
-    return head+(list.length?list.map(o=>`<a class="order-list-card" href="${orderLink(o)}"><div><b>${esc(o.id)}</b><small>${new Date(o.createdAt).toLocaleString('en-NG')}</small></div><strong>${naira(o.total)}</strong><span class="order-mini-status">${o.orderStatus==='cancelled'?'Cancelled':o.deliveryStatus==='completed'?'Delivered':o.paymentStatus==='verified'?'Payment verified':o.paymentStatus==='submitted'?'Payment reported · awaiting verification':'Awaiting payment'}</span></a>`).join(''):'<p class="sub">Your orders will appear here.</p>')+'</div>';
+    return head+(list.length?list.map(o=>(o.paymentStatus!=='verified'&&o.orderStatus!=='cancelled'?`<button type="button" class="cancel-order" data-cancel-order="${esc(o.id)}">Cancel order ${esc(o.id)}</button>`:'')+`<a class="order-list-card" href="${orderLink(o)}"><div><b>${esc(o.id)}</b><small>${new Date(o.createdAt).toLocaleString('en-NG')}</small></div><strong>${naira(o.total)}</strong><span class="order-mini-status">${o.orderStatus==='cancelled'?'Cancelled':o.deliveryStatus==='completed'?'Delivered':o.paymentStatus==='verified'?'Payment verified':o.paymentStatus==='submitted'?'Payment reported · awaiting verification':'Awaiting payment'}</span></a>`).join(''):'<p class="sub">Your orders will appear here.</p>')+'</div>';
   }
   function cartScreen() { return !cartLines().length && !isSignedIn() ? cartItems() : cartItems().replace(/<\/div>\s*$/, () => cartOrders()+'</div>'); }
   function cartItems() {
@@ -1814,8 +1831,12 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
   const needLogin = '<p class="sub">Log in to see this.</p><a class="btn" href="#login">Sign in / Register</a>';
   function settingsScreen() {
     const user = currentUser();
-    const form = user ? `<h2 class="acc-follow-title">Personal details</h2><form id="profileForm">${detailFields()}${field('email', 'Email address', 'type="email" autocomplete="email"', user.email || '')}<button class="btn">Save changes</button></form><button class="btn alt" data-action="logout">Log out</button>` : needLogin;
-    return subPage('Settings', form);
+    if (!user) return subPage('Settings', needLogin);
+    const box = (name, label, type, auto) => `<label class="field">${label}<input name="${name}" type="${type}" autocomplete="${auto}" required></label>`;
+    return subPage('Settings', `<form data-set="name"><h2>Change username</h2>${box('username', 'New username', 'text', 'username')}<button class="btn">Save username</button></form>
+      ${user.passwordHash ? `<form data-set="pass"><h2>Change password</h2>${box('old', 'Current password', 'password', 'current-password')}${box('next', 'New password (8 or more characters)', 'password', 'new-password')}<button class="btn">Save password</button></form>` : ''}
+      <button type="button" class="btn alt" data-clear-search>Clear recent searches</button><a class="btn alt" href="#help">Help &amp; Support</a>
+      <button type="button" class="btn" data-action="logout">Log out</button>`);
   }
   function historyScreen() {
     const ids = [...new Set((behaviour.events || []).filter(e => e.type === 'view').map(e => e.productId))];
@@ -1863,9 +1884,9 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
       ${input('phone', 'Phone number', 'required type="tel" minlength="7" maxlength="24" autocomplete="tel"')}
       ${input('email', 'Email', 'required type="email" autocomplete="email"')}
       <label class="field">Address<textarea name="address" rows="3" required minlength="5" maxlength="400" autocomplete="street-address">${esc(d.address)}</textarea></label>
-      <button type="button" class="btn alt" data-locate>📍 Use current location</button>
-      ${input('landmark', 'House no., gate or landmark', 'maxlength="200"')}
-      <label class="field">Note for the rider (optional)<textarea name="riderNote" rows="2" maxlength="500">${esc(d.riderNote)}</textarea></label>
+      <button type="button" class="btn alt" data-locate><span class="loc-dot">${icon('pin')}</span>Use my current location</button>
+      ${input('landmark', 'House no., gate or landmark', 'maxlength="200" placeholder="e.g. No. 555, Gate 3"')}
+      <label class="field">Note for the rider (optional)<textarea name="riderNote" placeholder="e.g. Call when you arrive" rows="2" maxlength="500">${esc(d.riderNote)}</textarea></label>
       <button class="btn" type="submit">Continue to payment</button></form></div>`;
   }
   function reviewScreen() {
@@ -1900,7 +1921,7 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
     if (o.paymentStatus !== 'verified') return payScreen(id);
     return `<div class="page">${back('#orders', 'My orders')}<h1>Receipt</h1>${o.deliveryStatus === 'completed' ? '<p class="delivered">✅ Delivered</p>' : ''}
       <div id="receiptBox" data-id="${esc(o.id)}"><p class="sub"><span class="spin"></span> Preparing receipt…</p></div>
-      <button type="button" class="btn" data-save-receipt disabled>Save receipt</button></div>`;
+      <button type="button" class="btn" data-save-receipt disabled>Save &amp; download receipt</button></div>`;
   }
   const scripts = {};
   const loadScript = src => scripts[src] ||= new Promise((ok, fail) => {
@@ -1988,7 +2009,7 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
   // Every button shows a spinner when pressed. Slow actions keep it until they finish.
   document.addEventListener('click', e => {
     const b = e.target.closest('.btn');
-    if (!b || b.matches('[type=submit],[data-check-pay],[data-retry-pay],[data-make-pay],[data-locate],[data-deliver]') || (b.form && b.type === 'submit')) return;
+    if (!b || b.matches('[type=submit],[data-check-pay],[data-retry-pay],[data-make-pay],[data-locate],[data-deliver],[data-save-receipt]') || (b.form && b.type === 'submit')) return;
     setBusy(b, true); setTimeout(() => setBusy(b, false), 450);
   });
   document.addEventListener('click', async e => {
@@ -2003,7 +2024,7 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
     if (t.matches('[data-make-pay]')) await placeOrder(delivery());
     else {
       try {
-        const { coords } = await geoPosition();
+        const { coords } = await geoPosition().catch(e => { if (e.code === 1) throw e; return geoPosition({ enableHighAccuracy: false, maximumAge: 60000 }); });
         const gps = `${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}`;
         let place = '';
         try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${coords.latitude}&lon=${coords.longitude}`, { signal: AbortSignal.timeout(8000) }); place = (await r.json()).display_name || ''; } catch {}
@@ -2090,7 +2111,7 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
   function chatScreen() {
     if(!isSignedIn()) return `<div class="page">${back()}<h1>Chat with JASCO</h1><p class="sub">Log in to keep your conversations and order tickets together.</p><a class="btn" href="#login?next=chat">Log in</a><a class="btn alt" href="#register">Create account</a></div>`;
     const list=userMessages();
-    return `<div class="chat-page"><header class="chat-top"><a class="chat-back" href="#account" aria-label="Back"></a><h1>Live chat</h1><a class="chat-help" href="#help">Help &amp; Support</a></header><div class="chat-messages" id="chatMessages">${list.some(m=>m.type!=='askteam')?list.filter(m=>m.type!=='askteam').map(messageHTML).join(''):'<div class="chat-empty"><b>How can we help?</b><p>Messages here stay on your phone for now. For help from our team, open Help &amp; Support.</p></div>'}</div><div class="chat-composer-wrap"><form id="chatForm" class="chat-composer"><button type="button" class="composer-btn" data-action="attach-menu" aria-label="Attach file">＋</button><textarea id="chatText" rows="1" maxlength="2000" placeholder="Message" aria-label="Write a message"></textarea><button type="button" class="composer-btn" data-action="location-menu" aria-label="Share location">${icon('pin')}</button><button type="button" class="composer-btn voice-btn" data-action="voice" aria-label="Record voice message"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></button><button type="submit" class="send-btn" aria-label="Send message">&#10148;</button></form><div class="chat-menu" id="chatAttachMenu" hidden><button data-action="pick-image">▧ <span>Gallery</span></button><button data-action="pick-camera">▣ <span>Camera</span></button><button data-action="pick-file">▤ <span>Document</span></button></div><input id="chatFile" type="file" accept="image/*" hidden><input id="docFile" type="file" accept="application/pdf,.doc,.docx,.xls,.xlsx,.txt" hidden><input id="cameraFile" type="file" accept="image/*" capture="environment" hidden></div><div class="location-dialog" id="locationDialog" hidden><div class="location-dialog-card"><div class="location-dialog-top"><span>${icon('pin')}</span><button data-action="close-location" aria-label="Close">×</button></div><h3>Share your location</h3><p>Choose what you want to share with JASCO.</p><button class="location-choice" data-location="current"><span class="loc-choice-icon">◎</span><span><b>Send your current location</b><small>Share a one-time location</small></span>›</button><button class="location-choice" data-action="show-live-options"><span class="loc-choice-icon">◉</span><span><b>Share live location</b><small>Share updates for a limited time</small></span>›</button><div id="liveOptions" hidden><label class="field">Share live location for<select id="liveDuration"><option value="15">15 minutes</option><option value="60">1 hour</option><option value="480">8 hours</option></select></label><button class="btn" data-location="live">Start live sharing</button></div><small class="privacy-note">Location access is requested only after you choose an option. You can stop live sharing at any time.</small></div></div></div>`;
+    return `<div class="chat-page"><header class="chat-top"><a class="chat-back" href="#account" aria-label="Back"></a><h1>Live chat</h1><a class="chat-help" href="#help">Help &amp; Support</a></header><div class="chat-faq">${['How do I order?','How do I pay?','Where is my order?','Show me products'].map(q=>`<button type="button" data-v5="quick">${q}</button>`).join('')}</div><div class="chat-messages" id="chatMessages">${list.some(m=>m.type!=='askteam')?list.filter(m=>m.type!=='askteam').map(messageHTML).join(''):'<div class="chat-empty"><b>Welcome to JASCO Live chat</b><p>How can we help you?</p></div>'}</div><div class="chat-composer-wrap"><form id="chatForm" class="chat-composer"><button type="button" class="composer-btn" data-action="attach-menu" aria-label="Attach file">＋</button><textarea id="chatText" name="text" rows="1" maxlength="2000" placeholder="Message" aria-label="Write a message"></textarea><button type="button" class="composer-btn" data-action="location-menu" aria-label="Share location">${icon('pin')}</button><button type="submit" class="send-btn" aria-label="Send message">&#10148;</button></form><div class="chat-menu" id="chatAttachMenu" hidden><button data-action="pick-image">▧ <span>Gallery</span></button><button data-action="pick-camera">▣ <span>Camera</span></button><button data-action="pick-file">▤ <span>Document</span></button></div><input id="chatFile" type="file" accept="image/*" hidden><input id="docFile" type="file" accept="application/pdf,.doc,.docx,.xls,.xlsx,.txt" hidden><input id="cameraFile" type="file" accept="image/*" capture="environment" hidden></div><div class="location-dialog" id="locationDialog" hidden><div class="location-dialog-card"><div class="location-dialog-top"><span>${icon('pin')}</span><button data-action="close-location" aria-label="Close">×</button></div><h3>Share your location</h3><p>Choose what you want to share with JASCO.</p><button class="location-choice" data-location="current"><span class="loc-choice-icon">◎</span><span><b>Send your current location</b><small>Share a one-time location</small></span>›</button><button class="location-choice" data-action="show-live-options"><span class="loc-choice-icon">◉</span><span><b>Share live location</b><small>Share updates for a limited time</small></span>›</button><div id="liveOptions" hidden><label class="field">Share live location for<select id="liveDuration"><option value="15">15 minutes</option><option value="60">1 hour</option><option value="480">8 hours</option></select></label><button class="btn" data-location="live">Start live sharing</button></div><small class="privacy-note">Location access is requested only after you choose an option. You can stop live sharing at any time.</small></div></div></div>`;
   }
   function addMessage(message) {
     const user=currentUser();
@@ -2098,7 +2119,7 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
     // Chat attachments are kept intentionally small in local preview mode.
     if(!save('jasco9.messages',messages)) messages.pop();
     if(location.hash.startsWith('#chat')) { render(true); scrollChatBottom(); }
-    if(message.type==='text') botReply(message.text);
+    if(message.type==='text'||/^image\//.test(message.mime||'')) botReply(message);
   }
   function scrollChatBottom() { const box=$('#chatMessages'); if(box) box.scrollTop=box.scrollHeight; }
   function showLocationDialog() { const d=$('#locationDialog'); if(d) d.hidden=false; }
@@ -2395,6 +2416,8 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
   const shops=()=>`<div class="page">${back()}<h1>JASCO Supply Partners</h1><p class="sub">Physical businesses that supply products to JASCO. Customers purchase from JASCO.</p><div style="margin-top:14px">${shopRows()}</div></div>`;
   function wishlist(){const list=catalogue.filter(p=>saved.includes(p.id));return `<div class="page">${back('#account','Account')}<h1>Favourites</h1>${list.length?grid(list):empty('Nothing saved yet','Open a product and tap Favourite to keep it here.',heartIcon)}</div>`;}
   function smartSearchResults(query) {
+    if (/^(cars?|motorcycles?|motorbikes?|bikes?|tricycles?|keke|automotive|vehicles?)$/i.test(String(query).trim())) { const c = CATEGORIES.find(x => /auto|vehicle|motor/i.test(x.name)); if (c) { const w = String(query).trim().toLowerCase(), kind = /tri|keke/.test(w) ? /tricycle|keke/i : /motor(cycle|bike)/.test(w) ? /motorcycles?$|motorbike/i : /^bikes?$/.test(w) ? /motorcycles?$|bicycle|bike/i : /car/.test(w) ? /^cars$/i : null;
+      const all = catalogue.filter(p => p.category === c.id), exact = kind ? all.filter(p => kind.test(p.sub || '') || kind.test(p.name)) : all, l = exact.length ? exact : all; if (l.length) return l; } }
     const SYN={takalmi:'sandal',shoe:'sandal',slippers:'sandal',footwear:'sandal',atamfa:'wax',yadi:'fabric',cloth:'fabric',material:'fabric',flask:'thermos',bottle:'thermos'};
     const STOP=new Set('the for and with under below above over less more than max maximum min between cheap cheapest affordable want need show buy naira ngn'.split(' '));
     const q=query.toLowerCase().replace(/(\d),(?=\d{3})/g,'$1').replace(/(\d+(?:\.\d+)?)\s*k\b/g,(m,n)=>n*1000);
@@ -2442,13 +2465,61 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
   const QUICK=['My orders','Payment help','Delivery','Returns','Talk to an agent'];
   let botBusy=false;
   // No automatic replies yet. Connect the live bot here.
-  async function botReply(text){}
+  async function botReply(m) {
+    const mine = m.customerId || currentUser()?.id || 'guest'; let reply = '';
+    try {
+      const r = await fetch(BACKEND_URL.replace(/\/rest\/v1$/, '') + '/functions/v1/jasco-chat', { method: 'POST', headers: PAYSTACK_HEADERS(), signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({ message: m.text || '', image: m.type === 'file' ? m.data : null }) });
+      if (r.ok) reply = (await r.json()).reply || '';
+    } catch {}
+    if (!reply) {
+      const t = (m.text || '').toLowerCase(), hits = catalogue.filter(p => t.split(/\W+/).some(w => w.length > 2 && p.name.toLowerCase().includes(w))).slice(0, 4);
+      reply = m.type === 'file' ? 'Thanks for the picture. Tell me the item name and I will look for it.'
+        : /where|track/.test(t) ? 'Open Cart, then Orders, to see your order status.'
+        : /pay/.test(t) ? 'At checkout you get an account number. Transfer the exact amount before the timer ends.'
+        : /order|buy/.test(t) ? 'Add an item to your cart, open Cart, tap Checkout and enter your delivery details.'
+        : (hits.length ? hits : catalogue.slice(0, 4)).map(p => `${p.name}: ${naira(p.price)}`).join(', ') || 'Our team can help you on WhatsApp.';
+    }
+    if (!location.hash.startsWith('#chat')) return;
+    messages.push({ id: uid(), customerId: mine, sender: 'bot', type: 'text', text: reply, at: Date.now() });
+    save('jasco9.messages', messages); render(true); scrollChatBottom();
+  }
+  const clearChat = () => { const me = currentUser()?.id || 'guest'; messages = messages.filter(m => m.customerId !== me || m.type === 'askteam'); save('jasco9.messages', messages); };
+  let hiddenAt = 0;
+  clearChat();
+  addEventListener('hashchange', e => { if (e.oldURL.includes('#chat') && !e.newURL.includes('#chat') && !e.newURL.includes('#help')) clearChat(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 180000) { clearChat(); render(true); } });
+  // cancel order, settings, admin stars and sold numbers
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-cancel-order]');
+    if (c) { if (!c.dataset.sure) { c.dataset.sure = 1; c.textContent = 'Tap again to cancel. Do not send money for it.'; return; }
+      const o = myOrder(c.dataset.cancelOrder); if (o && o.paymentStatus !== 'verified') { o.orderStatus = 'cancelled'; save('jasco9.orders', orders); render(true); toast('Order cancelled'); } }
+    if (e.target.closest('[data-clear-search]')) { save('jasco.recent', []); toast('Recent searches cleared'); }
+  });
+  document.addEventListener('submit', async e => {
+    const f = e.target.closest('[data-set]'); if (!f) return; e.preventDefault();
+    const u = currentUser(), d = Object.fromEntries(new FormData(f)); if (!u) return;
+    if (f.dataset.set === 'name') { const n = d.username.trim(); if (n.length < 3 || accounts.some(a => a !== u && (a.username || '').toLowerCase() === n.toLowerCase())) return toast('Choose another username (3 or more characters).'); u.username = u.name = n; }
+    else { if ((await hashPassword(d.old, u.passwordSalt)).hash !== u.passwordHash) return toast('Current password is wrong.'); if (d.next.length < 8) return toast('Use at least 8 characters.'); const p = await hashPassword(d.next); u.passwordSalt = p.salt; u.passwordHash = p.hash; }
+    if (!save('jasco9.accounts', accounts)) return;
+    f.reset(); toast('Saved');
+  });
+  if (BACKEND_ENABLED) backendRequest('/rest/v1/jasco_products?select=id,sold_count,starred').then(rows => { const x = {}; rows.forEach(r => x[r.id] = { sold: r.sold_count, star: r.starred }); save('jasco.extra', x); render(true); }).catch(() => {});
+  async function setExtra(id, patch) {
+    try {
+      if (BACKEND_ENABLED) await backendRequest('/rest/v1/jasco_products?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify('star' in patch ? { starred: patch.star } : { sold_count: patch.sold }) }, true);
+      const x = extra(); x[id] = { ...x[id], ...patch }; save('jasco.extra', x); toast('Saved'); render(true);
+    } catch { toast('Could not save. Run the SQL file and sign in as admin.'); }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-star]'); if (b) setExtra(+b.dataset.star, { star: !extra()[b.dataset.star]?.star }); });
+  document.addEventListener('change', e => { const i = e.target.closest('[data-sold]'); if (i) setExtra(+i.dataset.sold, { sold: i.value === '' ? null : Math.max(0, Math.floor(+i.value)) }); });
+  const starList = () => '<div class="box"><h2>Stars and sold numbers</h2><p class="sub">A star moves a product up. Leave sold empty to count automatically.</p>' + catalogue.map(p => `<div class="it"><button type="button" data-star="${p.id}" aria-pressed="${!!isStar(p)}" aria-label="Star ${esc(p.name)}">${isStar(p) ? '★' : '☆'}</button><span><b>${esc(p.name)}</b></span><input type="number" min="0" data-sold="${p.id}" value="${extra()[p.id]?.sold ?? ''}" placeholder="${localSold()[p.id] || 0}" aria-label="Sold, ${esc(p.name)}" style="width:80px"></div>`).join('') + '</div>';
   function decorateChat(){}
   let pinned=load('jasco.toprank',[]);
   if(BACKEND_ENABLED) backendRequest('/rest/v1/jasco_ranking?select=position,product_id&order=position.asc').then(rows=>{if(Array.isArray(rows)){pinned=rows.map(r=>Number(r.product_id));save('jasco.toprank',pinned);render(true);}}).catch(()=>{});
   function rankingAdmin(){
     const opt=sel=>'<option value="">Automatic (best selling)</option>'+catalogue.map(p=>'<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name)+'</option>').join('');
-    return '<form class="box" data-rankform><h2>Edit Top Ranking</h2><p class="sub">'+(catalogue.length?'Choose which products appear first.':'Add products first, then choose them here.')+'</p>'+[0,1,2,3,4].map(i=>'<label class="field">Position '+(i+1)+'<select name="r'+i+'">'+opt(pinned[i])+'</select></label>').join('')+'<button class="btn">Save ranking</button></form>';
+    return starList()+'<form class="box" data-rankform><h2>Edit Top Ranking</h2><p class="sub">'+(catalogue.length?'Choose which products appear first.':'Add products first, then choose them here.')+'</p>'+[0,1,2,3,4].map(i=>'<label class="field">Position '+(i+1)+'<select name="r'+i+'">'+opt(pinned[i])+'</select></label>').join('')+'<button class="btn">Save ranking</button></form>';
   }
   document.addEventListener('submit',async e=>{
     const f=e.target.closest('[data-rankform]'); if(!f) return; e.preventDefault();
@@ -2956,6 +3027,15 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
   if(el.textContent!==text)el.textContent=text;
   if(!left&&done!==el.dataset.expires){done=el.dataset.expires;dispatchEvent(new HashChangeEvent('hashchange'));}
 });setInterval(tick,1000);new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();})();
+</script>
+<div id="sx" hidden role="dialog" aria-label="Search"><form><button type="button" data-x aria-label="Back">←</button><input type="search" placeholder="Search products" aria-label="Search products"><button>Search</button></form><h2>Recent searches</h2><ul></ul></div>
+<script>
+(()=>{const box=document.getElementById('sx'),inp=box.querySelector('input'),main=document.querySelector('header.top .search input');if(!main)return;
+const get=()=>{try{return JSON.parse(localStorage.getItem('jasco.recent'))||[]}catch{return[]}};
+const run=q=>{box.hidden=true;if(q){try{localStorage.setItem('jasco.recent',JSON.stringify([q,...get().filter(x=>x!==q)].slice(0,8)))}catch{}}main.value=q;main.dispatchEvent(new Event('input',{bubbles:true}));main.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));main.blur();};
+main.addEventListener('pointerdown',e=>{e.preventDefault();inp.value=main.value;const ul=box.querySelector('ul');ul.textContent='';const list=get();
+(list.length?list:['No recent searches yet']).forEach(q=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=q;if(list.length)b.onclick=()=>run(q);li.append(b);ul.append(li);});box.hidden=false;inp.focus();});
+box.querySelector('form').onsubmit=e=>{e.preventDefault();run(inp.value.trim())};box.querySelector('[data-x]').onclick=()=>box.hidden=true;addEventListener('hashchange',()=>box.hidden=true);})();
 </script>
 </body>
 </html>
