@@ -1203,6 +1203,46 @@ body #orderForm [data-locate]{width:auto;display:flex;align-items:center;gap:8px
 #sx form{display:flex;gap:8px}#sx input{flex:1;min-width:0;border:1.5px solid var(--edge);box-shadow:0 3px 0 var(--edge);border-radius:99px;padding:10px 16px;font-size:16px}#sx button{border:0;background:none;font-weight:700;padding:8px}#sx li button{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:13px 4px}#sx ul{list-style:none;padding:0}
 </style>
 <style>body #orderForm [data-locate][data-locate]:not(#_):not(#__):not(#___){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important;min-height:0!important;width:max-content!important;border-radius:0!important;color:var(--ink)!important}body #orderForm [data-locate][data-locate]:not(#_):not(#__)::after{display:none!important}</style>
+<style>
+body #sx input,body #sx input:focus,body #sx input:focus-visible{outline:0!important;border:1.5px solid var(--edge)!important;box-shadow:0 3px 0 var(--edge)!important}
+.ps{max-width:340px;margin:8px auto;padding:16px;border:1px solid #e3e6ea;border-radius:10px;background:#fff;text-align:center;color:#414b57}
+.ps-amt{margin:0 0 12px;font-size:14px}
+.ps-box{background:#f4f5f6;border-radius:6px;padding:12px}.ps-box small{display:block;font-size:12px;color:#7b848e}.ps-box>b{display:block;margin-top:8px;font-size:15px;color:#17212b}
+.ps-box p{margin:4px 0}.ps-box strong{font-size:22px;color:#17212b;letter-spacing:.5px;user-select:all}
+body .ps .copy{width:auto!important;min-height:0!important;height:auto!important;padding:3px 8px!important;font-size:11px!important;border:1px solid #d5dae0!important;border-radius:5px!important;background:#fff!important;box-shadow:none!important;color:#414b57!important}
+body .ps .countdown{margin:8px 0 0;padding:0;background:none;color:#6b747e;font-size:12px;font-weight:500}
+.ps-sent{width:100%;margin-top:12px;padding:11px;border:1px solid #cfd5dc;border-radius:5px;background:#fff;font-weight:700;font-size:14px;color:#17212b}
+.ps-secure{text-align:center;font-size:12px;color:#66717d;margin:8px 0}.ps-secure b{color:#0b2a3d}
+#confirming{position:fixed;inset:0;z-index:1000;background:#fff;display:grid;place-content:center;justify-items:center;text-align:center;padding:28px;gap:8px}
+#confirming i{width:28px;height:28px;border-radius:50%;border:3px solid #e3eef8;border-top-color:#3b96d9;animation:cf 1s linear infinite}@keyframes cf{to{transform:rotate(360deg)}}
+#confirming h2{margin:8px 0 0;font-size:20px}#confirming p{margin:0;color:#66717d;font-size:14px}
+</style>
+<style>body .ps .copy.copy:not(#_):not(#__):not(#___){border:1px solid #d5dae0!important;box-shadow:none!important}</style>
+<style>
+.lb{position:relative;display:block;width:150px;height:150px;margin:70px auto 8px;border:0;background:none;perspective:500px}
+.lb-base,.lb-lid{position:absolute;left:10px;right:10px;border:2px solid #111216;border-radius:10px;background:linear-gradient(90deg,#ff6a00 42%,#ffd54a 42% 58%,#e85a00 58%)}
+.lb-base{bottom:0;height:88px;box-shadow:0 14px 24px rgba(120,50,0,.35)}.lb-lid{bottom:84px;height:30px;left:2px;right:2px;transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
+.lb-lid:before{content:'🎀';position:absolute;left:0;right:0;top:-32px;font-size:32px}
+.lb.ready{animation:lbf 1.6s ease-in-out infinite;cursor:pointer}@keyframes lbf{50%{transform:translateY(-10px) rotate(2deg)}}
+.lb.shake{animation:lbs .15s linear infinite}@keyframes lbs{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.lb.open .lb-lid{transform:translate(70px,-90px) rotate(48deg)}
+.lb-prize{position:absolute;z-index:2;left:-40px;right:-40px;bottom:50px;opacity:0;font-weight:900;font-size:18px;transform:scale(.2);transition:all .9s cubic-bezier(.2,1.5,.4,1) .2s}
+.lb.open .lb-prize{opacity:1;transform:translateY(-95px) scale(1);background:#fff;border:2px solid #111216;border-radius:99px;padding:8px;box-shadow:0 0 30px #ffd54a}
+.lb em{position:absolute;left:50%;bottom:80px;width:7px;height:11px;opacity:0;animation:lbc 1.6s ease-out forwards}@keyframes lbc{10%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(600deg)}}
+.lb-dots i{display:inline-block;width:14px;height:14px;margin:0 4px;border-radius:50%;border:2px solid #111216}.lb-dots i.on{background:#16804a}.lb-won{font-weight:700}
+</style>
+<style>.invite-card[data-lucky] p b{display:inline;font-size:15px}</style>
+<style>
+#sx h2{font-size:15px;margin:26px 0 4px}#sx li button,#sx ul li{font-size:13px}
+body #orderForm [data-locate][data-locate]:not(#_):not(#__):not(#___):not(#____){display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;height:42px!important;min-height:42px!important;padding:0 14px!important;margin:2px 0 12px!important;border:1.5px solid var(--edge)!important;border-radius:99px!important;background:#fff1e9!important;box-shadow:0 3px 0 var(--edge)!important;color:var(--ink)!important;font-size:13px!important;font-weight:800!important}
+body #orderForm [data-locate][data-locate]:not(#_):not(#__):not(#___):not(#____)::after{display:none!important}
+body #orderForm [data-locate][data-locate]:not(#_):not(#__):not(#___):not(#____) .loc-dot{width:28px;height:28px;box-shadow:none;flex:none}
+body #orderForm [data-locate][data-locate]:not(#_):not(#__):not(#___):not(#____).busy{pointer-events:none}
+body #orderForm [data-locate][data-locate]:not(#_):not(#__):not(#___):not(#____).busy .loc-dot{border:3px solid #f3d2bd!important;border-top-color:#c24a00!important;animation:locspin .8s linear infinite!important}
+body #orderForm [data-locate][data-locate]:not(#_):not(#__):not(#___):not(#____).busy .loc-dot svg{visibility:hidden}
+@keyframes locspin{to{transform:rotate(360deg)}}
+</style>
+<style>body #sx [data-x]{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink)}#sx form{align-items:center}</style>
 </head>
 <body>
   <div class="app">
@@ -1907,13 +1947,12 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
     const copy = v => `<button type="button" class="copy" data-copy="${esc(v)}">Copy</button>`;
     return `<div class="page checkout-page">${back('#cart', 'Cart')}<h1>Payment method</h1><h2 class="method">🏦 Bank transfer</h2>
       ${expired ? `<div class="checkout-alert">This account has expired. Don't send money to it.</div><button type="button" class="btn" data-retry-pay="${esc(o.id)}">Get new account</button>` : `
-      <section class="payto"><h3>Pay to</h3>
-        <div><span>Bank</span><strong>${esc(o.transferBankName)}</strong></div>
-        <div><span>Account name</span><strong>${esc(o.transferAccountName)}</strong></div>
-        <div><span>Account number</span><strong class="big">${esc(o.transferAccountNumber)}</strong>${copy(o.transferAccountNumber)}</div>
-        <div><span>Amount</span><strong class="big">${naira(o.total)}</strong>${copy(Math.round(Number(o.total) * 100) / 100)}</div>
-        ${o.transferExpiresAt ? `<p class="countdown" role="timer" data-expires="${esc(o.transferExpiresAt)}"></p>` : ''}</section>
-      <button type="button" class="btn" data-check-pay="${esc(o.id)}">Complete payment</button>`}</div>`;
+      <section class="ps"><p class="ps-amt">Transfer <b>${naira(o.total)}</b> to <button type="button" class="copy" data-copy="${esc(Math.round(Number(o.total) * 100) / 100)}">Copy</button></p>
+        <div class="ps-box"><small>${esc(o.transferAccountName)}</small><b>${esc(o.transferBankName)}</b>
+          <p><strong>${esc(o.transferAccountNumber)}</strong> <button type="button" class="copy" data-copy="${esc(o.transferAccountNumber)}">Copy</button></p>
+          ${o.transferExpiresAt ? `<p class="countdown" role="timer" data-expires="${esc(o.transferExpiresAt)}"></p>` : ''}</div>
+        <button type="button" class="ps-sent" data-check-pay="${esc(o.id)}">I've sent the money</button></section>
+      <p class="ps-secure">🔒 Secured by <b>paystack</b></p>`}</div>`;
   }
   function receiptScreen(id) {
     const o = myOrder(id);
@@ -2318,9 +2357,10 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
       body=`<div class="box">${accounts.map(a=>`<div class="it"><span><b>${esc(a.name||a.username)}</b><small>${esc(a.email||a.phone)} · ${orders.filter(o=>o.customerId===a.id).length} orders</small></span><a href="#admin-chat/${encodeURIComponent(a.id)}">Open chat</a></div>`).join('')||'<p>No customers yet.</p>'}</div>`;
     } else if(admTab==='finance')body=finance();
     else if(admTab==='ranking')body=rankingAdmin();
+    else if(admTab==='gifts')body='<div class="box" data-gifts></div>';
     else body=`<div class="box"><label class="field">Show<select id="admStatus">${[['all','All orders'],['payment','Awaiting payment'],['processing','Processing'],['delivered','Delivered'],['cancelled','Cancelled']].map(([v,l])=>`<option value="${v}"${v===admStatus?' selected':''}>${l}</option>`).join('')}</select></label>${btn('csv','','Export all orders (CSV)')}</div>`+(orderHTML||'<p class="box">No orders yet.</p>');
     if(admTab==='overview')body+=`<div class="box"><h2>Backup</h2>${btn('backup','','Download backup')}<label class="field">Restore from a backup file<input id="admRestore" type="file" accept=".json"></label></div>`;
-    return `<div class="page adm">${back()}<h1>Admin dashboard</h1><nav>${['overview','orders','finance','products','ranking','banners','partners','customers'].map(t=>`<button data-adm="tab" data-id="${t}" aria-pressed="${t===admTab}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</nav>${body}<button class="btn alt" data-action="admin-logout">Log out</button></div>`;
+    return `<div class="page adm">${back()}<h1>Admin dashboard</h1><nav>${['overview','orders','finance','products','ranking','gifts','banners','partners','customers'].map(t=>`<button data-adm="tab" data-id="${t}" aria-pressed="${t===admTab}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</nav>${body}<button class="btn alt" data-action="admin-logout">Log out</button></div>`;
   }
   const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{try{const k=Math.min(1,1000/i.width,1000/i.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));const x=c.getContext('2d');if(!x)throw new Error('Image processing is unavailable.');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.78));}catch(error){URL.revokeObjectURL(u);no(error);}};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('The selected file is not a supported image.'));};i.src=u;});
   document.addEventListener('submit',async ev=>{
@@ -2449,10 +2489,60 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
   const refCode = u => 'JS'+String(u.id).replace(/[^a-z0-9]/gi,'').slice(-6).toUpperCase();
   (()=>{const code=new URLSearchParams(location.search).get('ref'); if(code&&!currentUser()&&!load('jasco.ref',null)) save('jasco.ref',{code:code.slice(0,12),known:accounts.map(a=>a.id)});})();
   function linkReferral(){const r=load('jasco.ref',null),u=currentUser(); if(!r||!u||u.referredBy||r.known.includes(u.id)) return; u.referredBy=r.code; save('jasco9.accounts',accounts);}
+  // Lucky Box: one box for every 3 invited friends
+  const rpc = (fn, body) => backendRequest('/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const rid = key => { let v = load(key, null); if (!v) { v = crypto.randomUUID(); save(key, v); } return v; };
+  const boxCall = open => rpc('jasco_box', { p_code: refCode(currentUser()), p_secret: rid('jasco.secret.' + currentUser().id), p_open: open });
+  async function drawLucky(el, state) {
+    try {
+      const d = state || await boxCall(false); save('jasco.gifts', d.gifts);
+      el.innerHTML = `<h2>Lucky Box</h2><p class="lb-dots">${[0,1,2].map(i => `<i class="${i < d.invites % 3 ? 'on' : ''}"></i>`).join('')}</p>
+        <button type="button" class="lb ${d.ready ? 'ready' : ''}" aria-label="Open Lucky Box" ${d.ready ? '' : 'disabled'}><span class="lb-prize"></span><span class="lb-lid"></span><span class="lb-base"></span></button>
+        <p><b>${d.ready ? 'Tap to open. Boxes waiting: ' + d.ready : 'Invite ' + (3 - d.invites % 3) + ' more to get a box'}</b></p><p class="sub">Friends joined: ${d.invites}</p>
+        ${d.gifts.map(g => `<p class="lb-won">🎁 ${esc(g.gift)}${g.given ? ' (used)' : ''}</p>`).join('')}`;
+    } catch { el.innerHTML = '<h2>Lucky Box</h2><p class="sub">The Lucky Box is not available right now. Please try again later.</p>'; }
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.lb.ready'); if (!b) return;
+    b.classList.remove('ready'); b.classList.add('shake');
+    try {
+      const d = await boxCall(true); if (!d.won) throw 0;
+      setTimeout(() => {
+        b.classList.replace('shake', 'open'); $('.lb-prize', b).textContent = (/delivery/i.test(d.won) ? '🚚 ' : '🎁 ') + d.won;
+        for (let i = 0; i < 40; i++) { const c = document.createElement('em'); c.style.cssText = `--x:${Math.random()*260-130}px;--y:${-60-Math.random()*170}px;background:hsl(${i*37},90%,55%);animation-delay:${Math.random()*.25}s`; b.append(c); }
+        setTimeout(() => drawLucky(b.closest('[data-lucky]'), d), 3500);
+      }, 900);
+    } catch { b.classList.remove('shake'); b.classList.add('ready'); toast('Could not open the box. Try again.'); }
+  });
+  async function drawGifts(el) {
+    try {
+      const [gifts, opens] = await Promise.all([backendRequest('/rest/v1/jasco_gifts?select=*&order=id', {}, true), backendRequest('/rest/v1/jasco_box_opens?select=*&order=opened_at.desc&limit=50', {}, true)]);
+      el.innerHTML = `<h2>Lucky Box gifts</h2>${gifts.map(g => `<div class="it"><span><b>${esc(g.name)}</b></span><button type="button" data-gift-del="${g.id}">Remove</button></div>`).join('')}
+        <label class="field">Add a gift<input list="gp" id="giftName" maxlength="60"></label><datalist id="gp">${catalogue.map(p => `<option value="${esc(p.name)}">`).join('')}</datalist><button type="button" class="btn" data-gift-add>Add gift</button>
+        <h2>Gifts won</h2>${opens.map(o => `<div class="it"><span><b>${esc(o.code)}</b> ${esc(o.gift)}</span><button type="button" data-gift-given="${o.code}|${o.box}" ${o.given ? 'disabled' : ''}>${o.given ? 'Given' : 'Mark given'}</button></div>`).join('') || '<p class="sub">None yet.</p>'}`;
+    } catch { el.innerHTML = '<p class="sub">Run jasco-lucky-box.sql in Supabase, then sign in as admin.</p>'; }
+  }
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('[data-gift-add],[data-gift-del],[data-gift-given]'); if (!t) return;
+    const json = { 'Content-Type': 'application/json' };
+    try {
+      if (t.matches('[data-gift-add]')) { const name = $('#giftName').value.trim(); if (!name) return; await backendRequest('/rest/v1/jasco_gifts', { method: 'POST', headers: json, body: JSON.stringify({ name }) }, true); }
+      else if (t.dataset.giftDel) await backendRequest('/rest/v1/jasco_gifts?id=eq.' + t.dataset.giftDel, { method: 'DELETE' }, true);
+      else { const [code, box] = t.dataset.giftGiven.split('|'); await backendRequest(`/rest/v1/jasco_box_opens?code=eq.${encodeURIComponent(code)}&box=eq.${box}`, { method: 'PATCH', headers: json, body: '{"given":true}' }, true); }
+      drawGifts(t.closest('[data-gifts]'));
+    } catch { toast('Could not save.'); }
+  });
+  new MutationObserver(() => {
+    const l = document.querySelector('[data-lucky]:empty'), a = document.querySelector('[data-gifts]:empty'), note = document.querySelector('#orderForm [name=riderNote]:not([data-gift])'), u = currentUser();
+    if (l) { l.innerHTML = '<p class="sub">Loading…</p>'; drawLucky(l); }
+    if (a) { a.innerHTML = '<p class="sub">Loading…</p>'; drawGifts(a); }
+    if (note) { note.dataset.gift = 1; const g = load('jasco.gifts', []).find(x => !x.given); if (g && u && !note.value) note.value = `Lucky Box gift: ${g.gift} (${refCode(u)}, box ${g.box})`; }
+    if (u?.referredBy && u.referredBy !== refCode(u) && !load('jasco.joined', false)) { save('jasco.joined', true); rpc('jasco_join', { p_code: u.referredBy, p_device: rid('jasco.device') }).catch(() => save('jasco.joined', false)); }
+  }).observe(document.body, { childList: true, subtree: true });
   function inviteScreen(){
     const u=currentUser(); if(!u) return subPage('Invite friends', needLogin);
     const code=refCode(u), link=location.origin+location.pathname+'?ref='+code, joined=accounts.filter(a=>a.referredBy===code);
-    return subPage('Invite friends','<p class="sub">Share your link. Friends who join with it are counted as your referrals.</p><div class="invite-card"><small>Your code</small><b>'+code+'</b><p>'+esc(link)+'</p></div><button type="button" class="btn" data-v5="share" data-link="'+esc(link)+'">📤 Share invite link</button><a class="wa-bar" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Shop with me on JASCO: '+link)+'">Invite on WhatsApp</a><div class="invite-card"><small>Friends joined</small><b>'+joined.length+'</b>'+joined.map(a=>'<p>'+esc(a.username||a.name||'Friend')+'</p>').join('')+'</div>');
+    return subPage('Invite friends','<p class="sub">Share your link. Friends who join with it are counted as your referrals.</p><div class="invite-card"><small>Your code</small><b>'+code+'</b><p>'+esc(link)+'</p></div><button type="button" class="btn" data-v5="share" data-link="'+esc(link)+'">📤 Share invite link</button><a class="wa-bar" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Shop with me on JASCO: '+link)+'">Invite on WhatsApp</a><div class="invite-card" data-lucky></div>');
   }
   function notificationsScreen(){
     if(!currentUser()) return '<div class="page">'+back()+'<h1>Notifications</h1>'+needLogin+'</div>';
@@ -2478,10 +2568,12 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
         : /where|track/.test(t) ? 'Open Cart, then Orders, to see your order status.'
         : /pay/.test(t) ? 'At checkout you get an account number. Transfer the exact amount before the timer ends.'
         : /order|buy/.test(t) ? 'Add an item to your cart, open Cart, tap Checkout and enter your delivery details.'
-        : (hits.length ? hits : catalogue.slice(0, 4)).map(p => `${p.name}: ${naira(p.price)}`).join(', ') || 'Our team can help you on WhatsApp.';
+        : /^\s*(h+[iey]+|hello|good (morning|afternoon|evening)|salam|sannu)\b/.test(t) ? 'Hello! Welcome to JASCO. What are you looking for today?'
+        : hits.length || /product|price|sell|have|show/.test(t) ? 'Here is what we have: ' + (hits.length ? hits : catalogue.slice(0, 4)).map(p => `${p.name} (${naira(p.price)})`).join(', ')
+        : 'Thank you. Tell me the item you want, or ask how to order or pay.';
     }
     if (!location.hash.startsWith('#chat')) return;
-    messages.push({ id: uid(), customerId: mine, sender: 'bot', type: 'text', text: reply, at: Date.now() });
+    messages.push({ id: uid(), customerId: mine, sender: 'jasco', type: 'text', text: reply, at: Date.now() });
     save('jasco9.messages', messages); render(true); scrollChatBottom();
   }
   const clearChat = () => { const me = currentUser()?.id || 'guest'; messages = messages.filter(m => m.customerId !== me || m.type === 'askteam'); save('jasco9.messages', messages); };
@@ -2602,7 +2694,7 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
     if(route==='chat') requestAnimationFrame(()=>{scrollChatBottom();sendPendingPhoto();});
   }
   // Moves each page's main button into a bar that stays at the bottom of the screen.
-  const DOCK={checkout:'#orderForm [type=submit]',review:'[data-make-pay]',pay:'[data-check-pay],[data-retry-pay]',receipt:'[data-save-receipt]',track:'a.btn[href^="#pay/"],a.btn[href^="#receipt/"]',login:'#loginForm .btn','register-username':'#usernameForm .btn',settings:'#profileForm .btn'};
+  const DOCK={checkout:'#orderForm [type=submit]',review:'[data-make-pay]',pay:'[data-retry-pay]',receipt:'[data-save-receipt]',track:'a.btn[href^="#pay/"],a.btn[href^="#receipt/"]',login:'#loginForm .btn','register-username':'#usernameForm .btn',settings:'#profileForm .btn'};
   function dockButton(route,searching){
     $('.dock')?.remove(); document.body.classList.remove('docked');
     const button=!searching&&DOCK[route]&&view.querySelector(DOCK[route]); if(!button)return;
@@ -3023,12 +3115,12 @@ const JASCO_INLINE_IMAGES = {"p-ankara-cut": "data:image/webp;base64,UklGRhREAAB
 (()=>{let done='';const tick=()=>document.querySelectorAll('.countdown[data-expires]').forEach(el=>{
   const end=Date.parse(el.dataset.expires);if(!end)return;
   const left=Math.max(0,Math.floor((end-Date.now())/1000)),h=Math.floor(left/3600),m=Math.floor(left%3600/60),sec=String(left%60).padStart(2,'0');
-  const text=left?'Account expires in '+(h?h+':'+String(m).padStart(2,'0'):m)+':'+sec:"Account expired. Don't send money to it.";
+  const text=left?'Expires in '+(h?h+':'+String(m).padStart(2,'0'):m)+':'+sec:"Account expired. Don't send money to it.";
   if(el.textContent!==text)el.textContent=text;
   if(!left&&done!==el.dataset.expires){done=el.dataset.expires;dispatchEvent(new HashChangeEvent('hashchange'));}
 });setInterval(tick,1000);new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});tick();})();
 </script>
-<div id="sx" hidden role="dialog" aria-label="Search"><form><button type="button" data-x aria-label="Back">←</button><input type="search" placeholder="Search products" aria-label="Search products"><button>Search</button></form><h2>Recent searches</h2><ul></ul></div>
+<div id="sx" hidden role="dialog" aria-label="Search"><form><button type="button" data-x aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><input type="search" placeholder="Search products" aria-label="Search products"></form><h2>Recent searches</h2><ul></ul></div>
 <script>
 (()=>{const box=document.getElementById('sx'),inp=box.querySelector('input'),main=document.querySelector('header.top .search input');if(!main)return;
 const get=()=>{try{return JSON.parse(localStorage.getItem('jasco.recent'))||[]}catch{return[]}};
@@ -3036,6 +3128,11 @@ const run=q=>{box.hidden=true;if(q){try{localStorage.setItem('jasco.recent',JSON
 main.addEventListener('pointerdown',e=>{e.preventDefault();inp.value=main.value;const ul=box.querySelector('ul');ul.textContent='';const list=get();
 (list.length?list:['No recent searches yet']).forEach(q=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=q;if(list.length)b.onclick=()=>run(q);li.append(b);ul.append(li);});box.hidden=false;inp.focus();});
 box.querySelector('form').onsubmit=e=>{e.preventDefault();run(inp.value.trim())};box.querySelector('[data-x]').onclick=()=>box.hidden=true;addEventListener('hashchange',()=>box.hidden=true);})();
+</script>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('.ps-sent');if(!b||document.getElementById('confirming'))return;
+const o=document.createElement('div');o.id='confirming';o.setAttribute('role','status');o.innerHTML='<i></i><h2>Confirming your transfer</h2><p>This usually takes a few seconds. Keep this screen open.</p>';document.body.append(o);
+const start=Date.now(),t=setInterval(()=>{const age=Date.now()-start,busy=b.isConnected&&(b.disabled||b.classList.contains('busy'));if((age>1500&&!busy)||age>20000){o.remove();clearInterval(t);}},200);},true);
 </script>
 </body>
 </html>
